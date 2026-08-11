@@ -30,7 +30,6 @@ env/
 Thumbs.db
 
 # Data — raw downloads and model weights (large files)
-data/
 refs/
 third_party/
 
