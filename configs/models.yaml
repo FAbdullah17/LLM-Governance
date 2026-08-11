@@ -1,0 +1,56 @@
+# Model manifest — 5-Judge API Manifest for AIR-SDI Evaluation
+# All judges receive the same governance policy and output format
+
+api_judges:
+  gpt_oss_120b:
+    provider: groq
+    model_id: "openai/gpt-oss-120b"
+    temperature: 0.0
+    max_tokens: 256
+    context_window: 131072
+    rate_limit:
+      rpm: 1000
+      rpd: 1000
+      tpm: 250000
+
+  qwen_36_27b:
+    provider: groq
+    model_id: "qwen/qwen3.6-27b"
+    temperature: 0.0
+    max_tokens: 256
+    context_window: 131072
+    rate_limit:
+      rpm: 1000
+      rpd: 1000
+      tpm: 250000
+
+  llama_4_scout:
+    provider: cloudflare
+    model_id: "@cf/meta/llama-4-scout-17b-16e-instruct"
+    temperature: 0.0
+    max_tokens: 256
+    context_window: 131072
+    rate_limit:
+      daily_neurons: 10000
+
+  gemma_4_31b:
+    provider: gemini
+    model_id: "gemma-4-31b-it"
+    temperature: 0.0
+    max_tokens: 256
+    context_window: 262144
+    rate_limit:
+      rpm: 30
+      rpd: 14400
+      tpm: 16000
+
+  gemini_35_flash:
+    provider: gemini
+    model_id: "gemini-3.5-flash-lite"
+    temperature: 0.0
+    max_tokens: 256
+    context_window: 1048576
+    rate_limit:
+      rpm: 15
+      rpd: 500
+      tpm: 250000
