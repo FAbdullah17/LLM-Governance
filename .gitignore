@@ -41,8 +41,7 @@ Thumbs.db
 # Third-party dependencies and model weights
 third_party/
 
-# Local construction and frozen execution evidence; the publication package
-# contains the minimized benchmark index and numerical reproduction inputs.
+# Local construction and frozen execution evidence.
 data/raw/
 data/drafts/
 data/curation/
@@ -50,26 +49,17 @@ data/reviewed/
 
 # Results — raw model outputs (large, reproducible)
 results/
-# Keep manuscript source and publication assets versionable.
+# Publish only the final manuscript PDF; retain editing materials locally.
 paper/*
 !paper/final_manuscript/
-paper/final_manuscript/manuscript.pdf
-paper/final_manuscript/manuscript.docx
-paper/final_manuscript/exports/
-paper/final_manuscript/analysis/reproduced/
-paper/final_manuscript/checks/*
-!paper/final_manuscript/checks/layout_source_manifest.json
-!paper/final_manuscript/checks/template_and_bibliography_hashes.json
-!paper/final_manuscript/checks/reference_metadata_audit.csv
-!paper/final_manuscript/checks/reference_metadata_audit.json
-!paper/final_manuscript/checks/protected_research.json
+paper/final_manuscript/*
+!paper/final_manuscript/manuscript.pdf
 *.aux
 *.bbl
 *.blg
 *.out
 *.log
 *.synctex.gz
-paper/final_manuscript/checks/word_render/
 
 # Jupyter
 .ipynb_checkpoints/

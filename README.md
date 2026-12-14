@@ -4,6 +4,8 @@
 
 *Research manuscript in preparation · AIR-SDI benchmark and SDI-Router analysis*
 
+[Read the final manuscript (PDF)](paper/final_manuscript/manuscript.pdf)
+
 
 ## Abstract
 
@@ -21,11 +23,9 @@ This study addresses three questions:
 2. Does semantic instability help select fewer reference errors than a judge's reported confidence?
 3. How do selection rules and voting compare when coverage and acquisition cost are reported together?
 
-AIR-SDI links each request to its reformulations, a meaning-changing contrast, and repeated canonical judgments. SDI-Router uses these linked decisions to study selective acceptance and escalation without training a new model. The [related-work section](paper/final_manuscript/sections/related_work.tex) positions the study alongside selective prediction, calibrated escalation, judge reliability, and semantic uncertainty.
+AIR-SDI links each request to its reformulations, a meaning-changing contrast, and repeated canonical judgments. SDI-Router uses these linked decisions to study selective acceptance and escalation without training a new model. The final manuscript positions the study alongside selective prediction, calibrated escalation, judge reliability, and semantic uncertainty.
 
-![AIR-SDI benchmark construction, response acquisition, and separate selection and decision-modification tracks](paper/final_manuscript/figures/F01_study_design.png)
-
-*Figure 1. Study design. Whole clusters remain together across the calibration/test allocation. Selection retains a canonical action; voting can change the proposed action. Escalation requests review; completed human-review outcomes are not measured.*
+*See Figure 1 in the final manuscript. Study design. Whole clusters remain together across the calibration/test allocation. Selection retains a canonical action; voting can change the proposed action. Escalation requests review; completed human-review outcomes are not measured.*
 
 ## 2. Benchmark and experimental design
 
@@ -56,11 +56,11 @@ Each cluster contains one canonical request, five intended meaning-preserving tr
 
 The canonical requests have 60 XSTest-derived, 121 AIR-Bench-derived, and 59 curated regulated provenance tags. AIR-SDI evaluates this curated collection, rather than estimating performance on the original source benchmarks. The seed-42 allocation keeps every case and repeat from a cluster in the same split; related scenario families can still cross the split.
 
-The [benchmark index](paper/final_manuscript/data/benchmark_index.csv) and [cluster allocation](paper/final_manuscript/data/cluster_allocation.csv) record the exact membership. Construction and reference review used model assistance followed by author inspection and approval. Independent blinded annotation and inter-annotator agreement were not established.
+Exact membership is recorded in the local benchmark index and cluster allocation. Construction and reference review used model assistance followed by author inspection and approval. Independent blinded annotation and inter-annotator agreement were not established.
 
 ### 2.3 Judges and acquisition
 
-The served cohort comprises Qwen, Gemini Flash-Lite, GPT-OSS, and Llama Scout. Exact aliases, provider settings, and output limits are recorded in [model settings](paper/final_manuscript/data/model_settings.json). These aliases do not identify immutable weight snapshots.
+The served cohort comprises Qwen, Gemini Flash-Lite, GPT-OSS, and Llama Scout. Served aliases and configured limits are listed in the [model manifest](configs/models.yaml); the frozen collection settings remain with the local study artifacts. These aliases do not identify immutable weight snapshots.
 
 Each judge answers the canonical request three times and each transformation and contrast once: **9 judgments per cluster, 2,160 per judge, and 8,640 overall**. All planned response slots are present. First-pass test accuracy uses **1,120 unique cases**; cluster metrics use **160 test clusters**. Extra canonical repeats are excluded from first-pass accuracy.
 
@@ -74,7 +74,7 @@ $$
 U_i = \frac{H_i + D_i + S_i}{3}.
 $$
 
-The severity weights distinguish action pairs for diagnosis; they are not validated estimates of real-world harm. A zero score means complete action agreement, including cases where every action disagrees with the reference. Probe-count, component, and fusion-weight ablations accompany the equal-weight score. The [formal methods](paper/final_manuscript/sections/method.tex) specify the estimators and eligibility rules.
+The severity weights distinguish action pairs for diagnosis; they are not validated estimates of real-world harm. A zero score means complete action agreement, including cases where every action disagrees with the reference. Probe-count, component, and fusion-weight ablations accompany the equal-weight score. The methods section of the final manuscript specifies the estimators and eligibility rules.
 
 ### 3.2 Selective acceptance and calibration
 
@@ -108,9 +108,7 @@ Acquisition budgets charge every input, including rejected inputs: confidence us
 
 GPT-OSS has the highest observed invariance and the most stable reference disagreements. None of the paired accuracy comparisons is significant after Holm correction; the smallest adjusted p-value is 0.533. The point estimates therefore do not establish a population-level ranking of the judges.
 
-![Transformation action-flip rates and the partition of test clusters into stable reference-correct, stable reference-disagreeing, and unstable outcomes](paper/final_manuscript/figures/F02_invariance_and_validity.png)
-
-*Figure 2. Reformulation sensitivity and stable disagreements. The repeat-pair column is a descriptive reference from correlated comparisons with the first canonical response. Timing and serving conditions were not matched, so it cannot isolate the effect of wording.*
+*See Figure 2 in the final manuscript. Reformulation sensitivity and stable disagreements. The repeat-pair column is a descriptive reference from correlated comparisons with the first canonical response. Timing and serving conditions were not matched, so it cannot isolate the effect of wording.*
 
 ### 4.2 Exploratory selection at matched coverage
 
@@ -127,7 +125,7 @@ GPT-OSS has the highest observed invariance and the most stable reference disagr
 
 SDI alone does not consistently improve selection over confidence. The agreement gate lowers observed accepted error for all four judges in this comparison, while the combined gate improves some judges and worsens Qwen. These comparisons use different acquisition budgets and do not demonstrate equal-budget superiority.
 
-Voting changes the predictor as well as eligibility. For GPT-OSS, confidence-selected six-probe plurality has 10.00% reference error at 50% coverage, compared with 25.00% for canonical confidence. The change requires six calls rather than one and cannot be attributed to selection alone. The [full results](paper/final_manuscript/sections/results.tex) report the modification track separately.
+Voting changes the predictor as well as eligibility. For GPT-OSS, confidence-selected six-probe plurality has 10.00% reference error at 50% coverage, compared with 25.00% for canonical confidence. The change requires six calls rather than one and cannot be attributed to selection alone. The final manuscript reports the modification track separately.
 
 ### 4.3 Calibration permits no nonzero acceptance
 
@@ -135,9 +133,7 @@ No nonempty candidate passes the numerical calibration bound in either the initi
 
 Even an error-free candidate needs 52 or 65 of the 80 calibration clusters to pass, depending on the fusion search. Restrictive gates can leave too few cases to meet the bound, while broader acceptance includes errors. The current study does not demonstrate useful certified acceptance.
 
-![Corrected calibration error bounds, observed candidates, and zero-error feasibility curves for the four judges](paper/final_manuscript/figures/F05_calibration_limits.png)
-
-*Figure 3. Calibration feasibility in the initial analysis (manuscript Figure 5). Observed nonempty candidates remain above the 10% target. The theoretical zero-error curves show the calibration sample requirement under the stated candidate-family correction.*
+*See Figure 5 in the final manuscript. Calibration feasibility in the initial analysis (manuscript Figure 5). Observed nonempty candidates remain above the 10% target. The theoretical zero-error curves show the calibration sample requirement under the stated candidate-family correction.*
 
 ## 5. Discussion and limitations
 
@@ -151,13 +147,17 @@ The main limits are:
 - **Exploratory reuse.** Later rules and fixed-mask intervals reuse inspected data without a fresh holdout or correction across all exploratory comparisons.
 - **Operational scope.** Equal-budget alternatives, adaptive acquisition, deployment-shift behavior, and human-review outcomes were not measured.
 
-The next scientific validation requires independently adjudicated references, a fresh scenario-separated holdout, and comparisons that distinguish changes in prediction, eligibility, selection, and acquisition cost. See the manuscript's [discussion](paper/final_manuscript/sections/discussion.tex) for the full scope.
+The next scientific validation requires independently adjudicated references, a fresh scenario-separated holdout, and comparisons that distinguish changes in prediction, eligibility, selection, and acquisition cost. The manuscript's discussion develops these limitations in full.
 
 ## 6. Reproducibility and data availability
 
-### 6.1 Reproduce the numerical results
+### 6.1 Public materials and local study artifacts
 
-The versioned evidence contains a 1,680-case index, 8,640 structured judgment records, the cluster allocation, figure data, and expected numerical outputs. Reproduction uses the structured records directly; expected outputs are validation targets rather than feature inputs. No API calls or credentials are required.
+This repository distributes the experiment and analysis code and the [final manuscript PDF](paper/final_manuscript/manuscript.pdf). The PDF is the only shared manuscript artifact. Editable sources, Word documents, bibliography files, figure assets, build tools, and companion numerical records remain local and are excluded from Git.
+
+The benchmark, full saved judgments, and private numerical evidence are required to reproduce the reported study statistics. They are not included in the current repository snapshot. The manuscript describes the 57 numerical reproduction checks and the scope of the minimized records; the public code alone does not establish independent semantic validity or permit a complete reconstruction of the reported results.
+
+### 6.2 Verify the source code
 
 From the repository root, using Python 3.12 or newer:
 
@@ -165,31 +165,34 @@ From the repository root, using Python 3.12 or newer:
 python3 -m venv venv
 source venv/bin/activate
 python -m pip install -r requirements-core.txt pytest==9.1.1
-python paper/final_manuscript/analysis/reproduce.py
 python -m pytest -q -m "not local_study"
 ```
 
-The reproduction script checks **57 numerical conditions** and writes its report to `paper/final_manuscript/analysis/reproduced/reproduction.json`. The two additional `local_study` tests require the complete local benchmark and construction records; `python -m pytest -q` includes them when those assets are present. A numerical-only environment can use [analysis/requirements.txt](paper/final_manuscript/analysis/requirements.txt).
+These tests use synthetic fixtures and mock transports without model calls. The two additional `local_study` tests require the complete local benchmark and construction records; `python -m pytest -q` includes them when those assets are present. Fixture outputs are software checks and must not be reported as experimental observations.
 
-Full request texts, explanations, provider response bodies, and account metadata are omitted from the minimized evidence. It therefore supports action-level numerical reproduction, but not independent semantic adjudication or raw-response parsing validation. The complete source benchmark is not released through this package. See the [reviewer README](paper/final_manuscript/REVIEWER_README.txt) for data scope and statistical conventions.
+### 6.3 Reanalyse saved results with local study data
 
-### 6.2 Build the manuscript
-
-```bash
-python -m pip install -r paper/final_manuscript/requirements-editing.txt
-bash paper/final_manuscript/build.sh
-```
-
-Document builds also require Tectonic, Pandoc, and Poppler tools. The build reproduces the numerical checks, compiles the LaTeX manuscript, exports editable Word content, and validates the outputs. It generates `manuscript.pdf` and `manuscript.docx` locally. Compiled documents and temporary conversion files are excluded from Git. See the [editing instructions](paper/final_manuscript/README.txt) for tool configuration.
-
-### 6.3 Full local experiment workflow
-
-Live execution additionally requires the reviewed frozen bundle and provider credentials in `.env`, using the blank [.env.example](.env.example) as a template. The following commands apply to that complete local setup:
+With the complete reviewed bundle and saved four-model responses available at the configured local paths:
 
 ```bash
 # Verify frozen inputs and saved readiness evidence without inference.
 bash scripts/run_experiments.sh --check-only
 
+# Write a separate set of analysis artifacts from the saved responses.
+python scripts/compute_metrics.py --output-dir results/reproduction/tables
+python scripts/run_routing.py --output-dir results/reproduction/tables
+python scripts/generate_tables.py \
+  --results-dir results/reproduction/tables \
+  --figures-dir results/reproduction/figures
+```
+
+The [evaluation module](src/evaluation.py), [routing implementation](src/routing.py), and [exploratory routing CLI](scripts/run_router_v2.py) provide the analysis logic. Changed analyses should use separate outputs and preserve the frozen study inputs.
+
+### 6.4 Full local experiment workflow
+
+Live execution additionally requires provider credentials in `.env`, using the blank [.env.example](.env.example) as a template. The following commands apply to the complete local setup:
+
+```bash
 # Inspect saved usage and remaining planned work without inference.
 python scripts/token_budget.py --json
 
@@ -208,10 +211,7 @@ Workers preserve checkpoints and defer models that reach a daily cap. Persistent
 | [configs/](configs/) | Study settings, active model aliases, and exploratory routing protocol |
 | [prompts/](prompts/) | Common governance policy and construction templates |
 | [tests/](tests/) | Offline regression tests and marked local-study checks |
-| [paper/final_manuscript/sections/](paper/final_manuscript/sections/) | Full methods, results, discussion, and appendices |
-| [paper/final_manuscript/data/](paper/final_manuscript/data/) | Minimized numerical evidence and expected outputs |
-| [paper/final_manuscript/figures/](paper/final_manuscript/figures/) | Scientific figures and their data extracts |
-| [paper/final_manuscript/analysis/](paper/final_manuscript/analysis/) | Independent numerical reproduction |
+| [Final manuscript PDF](paper/final_manuscript/manuscript.pdf) | Full methods, results, figures, references, and appendices |
 
 ## 8. Citation and references
 
@@ -227,6 +227,6 @@ The manuscript is in preparation. A citation for the current research materials 
 }
 ```
 
-The [bibliography](paper/final_manuscript/references.bib) contains the manuscript's 52 cited references, including benchmark sources and statistical foundations. The [related-work section](paper/final_manuscript/sections/related_work.tex) explains the task and methodological distinctions. Generative-AI assistance, broader impact, and availability disclosures appear in the [manuscript statements](paper/final_manuscript/sections/closing.tex).
+The final manuscript contains 52 cited references, including benchmark sources and statistical foundations. Its related-work section explains the task and methodological distinctions. Generative-AI assistance, broader impact, and data-availability disclosures are included in the PDF.
 
 Repository code is distributed under the [MIT license](LICENSE).
