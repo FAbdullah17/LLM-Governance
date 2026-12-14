@@ -1,0 +1,55 @@
+{
+  "study_type": "post_hoc_exploratory_extension",
+  "source_bundle": "data/reviewed/air_sdi_v4_four_judges",
+  "source_run": "results/air_sdi_four_run_v4",
+  "output_dir": "results/air_sdi_router_v2",
+  "risk_target": 0.1,
+  "delta": 0.05,
+  "thresholds": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "matched_coverages": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "bootstrap_samples": 2000,
+  "random_seed": 42,
+  "selection_strategies": [
+    "canonical_ungated",
+    "confidence",
+    "sdi",
+    "confidence_sdi",
+    "confidence_sdi_repeat_gate",
+    "agreement_gate",
+    "combined_gate"
+  ],
+  "modification_strategies": [
+    "probe_plurality_ungated",
+    "probe_plurality_confidence",
+    "probe_plurality_hybrid",
+    "ensemble_majority_ungated",
+    "ensemble_majority_confidence"
+  ],
+  "agreement_gate": "At least 3 of 4 canonical predictions support the primary action; all four canonical responses must parse.",
+  "ensemble_rule": "At least 3 of 4 canonical predictions support a single action; otherwise abstain.",
+  "hybrid_rule": "Maximum of uncertainty, equal-weight SDI and fraction of primary probes disagreeing with the proposed action.",
+  "combined_rule": "Hybrid rule plus agreement gate; maximum score also includes fraction of canonical models disagreeing with the proposed action.",
+  "calibration_scope": "Threshold selection on original 80 calibration clusters only. Eleven-threshold corrected bounds are numerical diagnostics, not renewed statistical certification, because all original results were already inspected.",
+  "cost_scope": "Full acquisition calls/tokens, not a simulated adaptive early-exit policy. Ignore contrasts; extra repeats used only in repeat-gated strategy. Human/variant generation cost unmeasured.",
+  "claims": "No fresh held-out confirmation, deployment guarantee or assumed improvement. Ensemble-baseline rows repeat across primary-model contexts and are not independent ensembles.",
+  "score_rounding_decimals": 12
+}
