@@ -1,0 +1,43 @@
+{
+  "risk_target": 0.1,
+  "delta": 0.05,
+  "thresholds": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "matched_coverages": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "bootstrap_samples": 2000,
+  "random_seed": 42,
+  "selection_strategies": [
+    "canonical_ungated",
+    "confidence",
+    "sdi",
+    "confidence_sdi",
+    "confidence_sdi_repeat_gate",
+    "agreement_gate",
+    "combined_gate"
+  ],
+  "modification_strategies": [
+    "probe_plurality_ungated",
+    "probe_plurality_confidence",
+    "probe_plurality_hybrid",
+    "ensemble_majority_ungated",
+    "ensemble_majority_confidence"
+  ]
+}

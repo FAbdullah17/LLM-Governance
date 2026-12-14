@@ -1,0 +1,9 @@
+{
+  "final_record_generator_tags": {
+    "gemini-3.5-flash-lite": 1053,
+    "assistant_revision": 387
+  },
+  "independent_human_annotated_cases": 0,
+  "secondary_generator_study_run": false,
+  "description": "Final reviewed record labels, not numbers of API calls. Generator also appears among evaluated judges."
+}

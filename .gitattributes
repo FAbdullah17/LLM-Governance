@@ -1,0 +1,4 @@
+# Preserve publication sources and evidence exactly as hashed.
+paper/final_manuscript/** -text
+# Retain conventional CSV record endings without treating CR as trailing space.
+paper/final_manuscript/**/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

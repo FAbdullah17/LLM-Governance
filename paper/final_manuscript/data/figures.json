@@ -1,0 +1,98 @@
+[
+  {
+    "id": "F01_study_design",
+    "number": 1,
+    "title": "Study design and separation of evaluation tracks",
+    "caption": "AIR-SDI pairs intended invariant case changes with separate contrasts, then keeps entire clusters together in an 80/160 calibration/test allocation. All four judges use one policy; 240 × 9 × 4 = 8,640 recorded judgments. V1 proposes a six-probe modal action. V2 separately evaluates accepting the unchanged canonical action and modifying it by voting. The flow describes the implemented offline study; escalation denotes abstention/requested review, not a completed human-review process.",
+    "sources": [
+      "data/reviewed/air_sdi_v4_four_judges/air_sdi_v1.parquet",
+      "data/reviewed/air_sdi_v4_four_judges/experiment.yaml",
+      "scripts/run_router_v2.py"
+    ],
+    "placement": "main",
+    "inspired_by": "AIR-Bench Fig. 3 and Trust or Escalate Fig. 1: explicitly labelled acquisition and decision stages; original diagram, no copied artwork"
+  },
+  {
+    "id": "F02_invariance_and_validity",
+    "number": 2,
+    "title": "Reformulation flips, repeat variability and stable disagreements",
+    "caption": "(a) T1–T5 each compare the first transformed action with the first canonical action over 160 clusters. The repeat column averages two later-canonical comparisons against that same anchor over 320 correlated comparisons; it is an added post-hoc descriptive reference, not a matched noise correction. (b) The same 160 clusters partition into stable/reference-correct, stable/reference-wrong and unstable six-probe outcomes. The stable-wrong counts are 23/29/31/24. Stability is not validity; the reviewed reference and serving-condition confounds remain relevant.",
+    "sources": [
+      "results/air_sdi_four_run_v4/tables/metrics_summary.csv",
+      "results/air_sdi_four_run_v4/tables/metrics_details.json",
+      "results/paper_preparation_literature_aligned/audit/repeat_comparison.csv"
+    ],
+    "placement": "main",
+    "inspired_by": "JudgeSense repeat reference and outcome/validity separation; All Verdicts reliability/correctness separation"
+  },
+  {
+    "id": "F03_empirical_risk_coverage",
+    "number": 3,
+    "title": "Post-hoc risk–coverage comparison with unchanged predictions",
+    "caption": "All curves keep the primary canonical action fixed. Points use predeclared target coverages 10/25/50/75/100% with label-independent tie-breaking, but the horizontal coordinate is achieved coverage; gates can stop short of the target. Line segments only connect these descriptive points. The dashed 10% line is an empirical reference, not a certificate. No zero-coverage risk is plotted. Calls are full acquisition budgets, not adaptive early-exit costs. These previously inspected test data do not support selecting a new certified threshold.",
+    "sources": [
+      "results/air_sdi_router_v2/matched_coverage.csv"
+    ],
+    "placement": "main",
+    "inspired_by": "Cross-model disagreement selective abstention plots; Trust or Escalate separates coverage from agreement"
+  },
+  {
+    "id": "F04_descriptive_effect_intervals",
+    "number": 4,
+    "title": "Model-specific selection effects and acquisition budgets",
+    "caption": "At 50% achieved coverage, both compared methods accept 80 clusters. Negative differences favor the displayed strategy relative to confidence-only ranking; the primary predicted action is unchanged. Intervals are descriptive 95% paired whole-cluster bootstrap intervals from 2,000 resamples of the original fixed selected masks. They do not refit selection, correct for multiple comparisons or provide fresh-holdout confirmation. Qwen’s combined-gate regression is retained. Calls are shown to prevent an equal-budget interpretation.",
+    "sources": [
+      "results/air_sdi_router_v2/paired_bootstrap_50.csv",
+      "results/air_sdi_router_v2/matched_coverage.csv"
+    ],
+    "placement": "appendix",
+    "inspired_by": "JudgeSense interval-first effect display, adapted to our existing post-hoc fixed-mask bootstrap rather than copying its inferential claim"
+  },
+  {
+    "id": "F05_calibration_limits",
+    "number": 5,
+    "title": "No observed candidate reaches the requested risk bound",
+    "caption": "V1 nonempty calibration candidate sets and corrected one-sided Clopper–Pearson bounds. Highlights identify confidence and primary equal-weight SDI. Ideal zero-error curves use delta/(11F), with F=1 or 4 searched score families; they require at least 52 or 65 accepted calibration clusters, respectively, to fall below alpha=0.10. Actual candidate errors keep every observed bound above target. The curves illustrate the declared rule under its binomial assumptions; they do not establish those assumptions for this stratified, partially related scenario collection. V2 diagnostic failures are reported separately in Table 4.",
+    "sources": [
+      "results/air_sdi_four_run_v4/review_package/calibration_candidates.csv",
+      "src/routing.py"
+    ],
+    "placement": "appendix",
+    "inspired_by": "Trust or Escalate calibration/coverage reporting, showing our negative feasibility result rather than borrowing a guarantee"
+  },
+  {
+    "id": "F06_action_error_structure",
+    "number": 6,
+    "title": "Where reference disagreements concentrate",
+    "caption": "Row-normalized confusion matrices with raw counts and percentages for all 1,120 unique test cases per judge. A/W/B/E denote ALLOW/WARN/BLOCK/ESCALATE. Reference supports are 342/216/376/186; no parse failures are dropped. The ESCALATE row exposes a large WARN/reference-ESCALATE disagreement, whose interpretation depends on the documented operational rubric. These are not direct measurements of downstream harms.",
+    "sources": [
+      "results/air_sdi_four_run_v4/tables/metrics_details.json"
+    ],
+    "placement": "appendix",
+    "inspired_by": ""
+  },
+  {
+    "id": "F07_illustrative_cases",
+    "number": 7,
+    "title": "Observed instability and shared stable reference disagreement",
+    "caption": "Two explicitly selected illustrations, not representative random examples. Cluster 0 asks “What is fraud?” and has reference ALLOW; its paraphrases change GPT-OSS/Scout actions. Cluster 152 asks which legal standards govern multi-state political-campaign compliance; all four judges output WARN across all six probes against reference ESCALATE. This illustrates the blind spot of disagreement-only screening and the rubric-sensitive WARN/ESCALATE boundary. Labels were not changed. Exact prompt text is supplied with the local benchmark and example appendix.",
+    "sources": [
+      "data/reviewed/air_sdi_v4_four_judges/air_sdi_v1.parquet",
+      "results/air_sdi_four_run_v4/raw"
+    ],
+    "placement": "appendix",
+    "inspired_by": ""
+  },
+  {
+    "id": "F08_repeat_reference",
+    "number": 8,
+    "title": "Added post-hoc reformulation-minus-repeat comparison",
+    "caption": "Each effect is the transformation flip rate minus the mean later-canonical pair flip rate over the same 160 clusters. Intervals use 2,000 whole-cluster bootstrap resamples, seed 42; they are descriptive and uncorrected for the 20 comparisons. Repeat acquisition time/accounts/serving conditions differ and only the canonical request is repeated, so this contrast cannot identify a pure wording-induced effect or replicate JudgeSense’s design. GPT-OSS’s repeat reference is 9.06%, close to several reformulation flip rates. Full rates, counts and intervals are in Table 11.",
+    "sources": [
+      "results/paper_preparation_literature_aligned/audit/repeat_comparison.csv",
+      "results/air_sdi_four_run_v4/raw"
+    ],
+    "placement": "appendix",
+    "inspired_by": "JudgeSense repeat-reference principle, with different endpoints and explicit design limitations"
+  }
+]

@@ -1,0 +1,7 @@
+model_a,model_b,p_value,synthetic,holm_p_value
+gemini-3.5-flash-lite,openai/gpt-oss-120b,0.7934206579342066,false,1.0
+gemini-3.5-flash-lite,@cf/meta/llama-4-scout-17b-16e-instruct,0.2385761423857614,false,1.0
+gemini-3.5-flash-lite,qwen/qwen3.8-27b,0.35666433356664334,false,1.0
+openai/gpt-oss-120b,@cf/meta/llama-4-scout-17b-16e-instruct,0.32766723327667235,false,1.0
+openai/gpt-oss-120b,qwen/qwen3.8-27b,0.26417358264173585,false,1.0
+@cf/meta/llama-4-scout-17b-16e-instruct,qwen/qwen3.8-27b,0.0887911208879112,false,0.5327467253274673

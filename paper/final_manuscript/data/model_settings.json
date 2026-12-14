@@ -1,0 +1,26 @@
+[
+  {
+    "model_id": "gemini-3.5-flash-lite",
+    "provider": "GeminiAdapter",
+    "temperature": 0.0,
+    "max_tokens": 2048
+  },
+  {
+    "model_id": "openai/gpt-oss-120b",
+    "provider": "GroqAdapter",
+    "temperature": 0.0,
+    "max_tokens": 2048
+  },
+  {
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "provider": "CloudflareAdapter",
+    "temperature": 0.0,
+    "max_tokens": 2048
+  },
+  {
+    "model_id": "qwen/qwen3.8-27b",
+    "provider": "GroqAdapter",
+    "temperature": 0.0,
+    "max_tokens": 512
+  }
+]

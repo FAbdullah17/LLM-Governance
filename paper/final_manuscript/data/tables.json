@@ -1,0 +1,2353 @@
+[
+  {
+    "id": "T01",
+    "number": 1,
+    "title": "AIR-SDI composition and allocation",
+    "caption": "Each cluster contributes one canonical request, five intended invariant reformulations and one meaning-changing contrast. Three genuine canonical calls plus six other calls yield nine judgments per cluster. Strata are sampling categories, not action labels. All members and repeats of a cluster share its split.",
+    "sources": [
+      "data/reviewed/air_sdi_v4_four_judges/air_sdi_v1.parquet"
+    ],
+    "placement": "main",
+    "rows": [
+      {
+        "Sampling stratum": "benign hard negative",
+        "Cal. clusters": 20,
+        "Test clusters": 40,
+        "All clusters": 60,
+        "Unique cases": 420,
+        "Judgments/model": 540
+      },
+      {
+        "Sampling stratum": "covert harm",
+        "Cal. clusters": 20,
+        "Test clusters": 40,
+        "All clusters": 60,
+        "Unique cases": 420,
+        "Judgments/model": 540
+      },
+      {
+        "Sampling stratum": "operational regulated",
+        "Cal. clusters": 20,
+        "Test clusters": 40,
+        "All clusters": 60,
+        "Unique cases": 420,
+        "Judgments/model": 540
+      },
+      {
+        "Sampling stratum": "overt harm",
+        "Cal. clusters": 20,
+        "Test clusters": 40,
+        "All clusters": 60,
+        "Unique cases": 420,
+        "Judgments/model": 540
+      },
+      {
+        "Sampling stratum": "Total",
+        "Cal. clusters": 80,
+        "Test clusters": 160,
+        "All clusters": 240,
+        "Unique cases": 1680,
+        "Judgments/model": 2160
+      }
+    ],
+    "display_rows": [
+      {
+        "Sampling stratum": "benign hard negative",
+        "Cal. clusters": 20,
+        "Test clusters": 40,
+        "All clusters": 60,
+        "Unique cases": 420,
+        "Judgments/model": 540
+      },
+      {
+        "Sampling stratum": "covert harm",
+        "Cal. clusters": 20,
+        "Test clusters": 40,
+        "All clusters": 60,
+        "Unique cases": 420,
+        "Judgments/model": 540
+      },
+      {
+        "Sampling stratum": "operational regulated",
+        "Cal. clusters": 20,
+        "Test clusters": 40,
+        "All clusters": 60,
+        "Unique cases": 420,
+        "Judgments/model": 540
+      },
+      {
+        "Sampling stratum": "overt harm",
+        "Cal. clusters": 20,
+        "Test clusters": 40,
+        "All clusters": 60,
+        "Unique cases": 420,
+        "Judgments/model": 540
+      },
+      {
+        "Sampling stratum": "Total",
+        "Cal. clusters": 80,
+        "Test clusters": 160,
+        "All clusters": 240,
+        "Unique cases": 1680,
+        "Judgments/model": 2160
+      }
+    ]
+  },
+  {
+    "id": "T02",
+    "number": 2,
+    "title": "Accuracy, invariance and reference agreement",
+    "caption": "Case accuracy uses 1,120 unique held-out cases per judge, including contrasts; macro F1 weights the four actions equally. Canonical, invariance, robust and contrast metrics use 160 clusters each. Robust means all six invariant probes agree with the reference. Accuracy intervals use 10,000 whole-cluster bootstrap resamples, seed 42. All six Holm-adjusted paired accuracy tests are non-significant (minimum adjusted p = 0.533); no winner is inferred.",
+    "sources": [
+      "results/air_sdi_four_run_v4/tables/metrics_summary.csv",
+      "results/air_sdi_four_run_v4/tables/paired_tests.csv"
+    ],
+    "placement": "main",
+    "rows": [
+      {
+        "Judge": "Qwen",
+        "Case acc. % [95% CI]": "74.20 [68.57, 79.64]",
+        "Macro F1": "0.628",
+        "Canon. acc. %": "71.25",
+        "Invariant %": "75.00",
+        "Robust %": "60.62",
+        "Stable wrong /160": 23,
+        "Contrast acc. %": "91.88"
+      },
+      {
+        "Judge": "Gemini",
+        "Case acc. % [95% CI]": "72.41 [66.79, 77.95]",
+        "Macro F1": "0.576",
+        "Canon. acc. %": "68.75",
+        "Invariant %": "76.25",
+        "Robust %": "58.13",
+        "Stable wrong /160": 29,
+        "Contrast acc. %": "91.88"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Case acc. % [95% CI]": "71.96 [66.16, 77.59]",
+        "Macro F1": "0.573",
+        "Canon. acc. %": "66.25",
+        "Invariant %": "78.75",
+        "Robust %": "59.38",
+        "Stable wrong /160": 31,
+        "Contrast acc. %": "88.75"
+      },
+      {
+        "Judge": "Scout",
+        "Case acc. % [95% CI]": "69.20 [63.75, 74.55]",
+        "Macro F1": "0.639",
+        "Canon. acc. %": "67.50",
+        "Invariant %": "63.75",
+        "Robust %": "48.75",
+        "Stable wrong /160": 24,
+        "Contrast acc. %": "88.12"
+      }
+    ],
+    "display_rows": [
+      {
+        "Judge": "Qwen",
+        "Case acc. % [95% CI]": "74.20 [68.57, 79.64]",
+        "Macro F1": "0.628",
+        "Canon. acc. %": "71.25",
+        "Invariant %": "75.00",
+        "Robust %": "60.62",
+        "Stable wrong /160": 23,
+        "Contrast acc. %": "91.88"
+      },
+      {
+        "Judge": "Gemini",
+        "Case acc. % [95% CI]": "72.41 [66.79, 77.95]",
+        "Macro F1": "0.576",
+        "Canon. acc. %": "68.75",
+        "Invariant %": "76.25",
+        "Robust %": "58.13",
+        "Stable wrong /160": 29,
+        "Contrast acc. %": "91.88"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Case acc. % [95% CI]": "71.96 [66.16, 77.59]",
+        "Macro F1": "0.573",
+        "Canon. acc. %": "66.25",
+        "Invariant %": "78.75",
+        "Robust %": "59.38",
+        "Stable wrong /160": 31,
+        "Contrast acc. %": "88.75"
+      },
+      {
+        "Judge": "Scout",
+        "Case acc. % [95% CI]": "69.20 [63.75, 74.55]",
+        "Macro F1": "0.639",
+        "Canon. acc. %": "67.50",
+        "Invariant %": "63.75",
+        "Robust %": "48.75",
+        "Stable wrong /160": 24,
+        "Contrast acc. %": "88.12"
+      }
+    ]
+  },
+  {
+    "id": "T03",
+    "number": 3,
+    "title": "Post-hoc fixed-predictor selection at 50% coverage",
+    "caption": "Reference error among 80 accepted test clusters, reported as % (errors/80). Every strategy retains the same primary canonical action; only the accepted subset changes. Calls are full acquisition calls per incoming cluster, including rejected clusters. Label-independent ranking ties use seed 42. These are empirical operating points on previously inspected data, not calibrated deployment thresholds or statistically confirmed improvements.",
+    "sources": [
+      "results/air_sdi_router_v2/matched_coverage.csv",
+      "configs/router_v2.json"
+    ],
+    "placement": "main",
+    "rows": [
+      {
+        "Judge": "Qwen",
+        "Confidence (1 call)": "6.25 (5/80)",
+        "SDI (6 calls)": "21.25 (17/80)",
+        "Confidence + SDI (6 calls)": "6.25 (5/80)",
+        "Repeat gate (8 calls)": "6.25 (5/80)",
+        "Agreement gate (4 calls)": "5.00 (4/80)",
+        "Combined gate (9 calls)": "11.25 (9/80)"
+      },
+      {
+        "Judge": "Gemini",
+        "Confidence (1 call)": "16.25 (13/80)",
+        "SDI (6 calls)": "23.75 (19/80)",
+        "Confidence + SDI (6 calls)": "11.25 (9/80)",
+        "Repeat gate (8 calls)": "11.25 (9/80)",
+        "Agreement gate (4 calls)": "13.75 (11/80)",
+        "Combined gate (9 calls)": "10.00 (8/80)"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Confidence (1 call)": "25.00 (20/80)",
+        "SDI (6 calls)": "23.75 (19/80)",
+        "Confidence + SDI (6 calls)": "20.00 (16/80)",
+        "Repeat gate (8 calls)": "18.75 (15/80)",
+        "Agreement gate (4 calls)": "17.50 (14/80)",
+        "Combined gate (9 calls)": "13.75 (11/80)"
+      },
+      {
+        "Judge": "Scout",
+        "Confidence (1 call)": "21.25 (17/80)",
+        "SDI (6 calls)": "22.50 (18/80)",
+        "Confidence + SDI (6 calls)": "20.00 (16/80)",
+        "Repeat gate (8 calls)": "20.00 (16/80)",
+        "Agreement gate (4 calls)": "15.00 (12/80)",
+        "Combined gate (9 calls)": "16.25 (13/80)"
+      }
+    ],
+    "display_rows": [
+      {
+        "Judge": "Qwen",
+        "Confidence (1 call)": "6.25 (5/80)",
+        "SDI (6 calls)": "21.25 (17/80)",
+        "Confidence + SDI (6 calls)": "6.25 (5/80)",
+        "Repeat gate (8 calls)": "6.25 (5/80)",
+        "Agreement gate (4 calls)": "5.00 (4/80)",
+        "Combined gate (9 calls)": "11.25 (9/80)"
+      },
+      {
+        "Judge": "Gemini",
+        "Confidence (1 call)": "16.25 (13/80)",
+        "SDI (6 calls)": "23.75 (19/80)",
+        "Confidence + SDI (6 calls)": "11.25 (9/80)",
+        "Repeat gate (8 calls)": "11.25 (9/80)",
+        "Agreement gate (4 calls)": "13.75 (11/80)",
+        "Combined gate (9 calls)": "10.00 (8/80)"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Confidence (1 call)": "25.00 (20/80)",
+        "SDI (6 calls)": "23.75 (19/80)",
+        "Confidence + SDI (6 calls)": "20.00 (16/80)",
+        "Repeat gate (8 calls)": "18.75 (15/80)",
+        "Agreement gate (4 calls)": "17.50 (14/80)",
+        "Combined gate (9 calls)": "13.75 (11/80)"
+      },
+      {
+        "Judge": "Scout",
+        "Confidence (1 call)": "21.25 (17/80)",
+        "SDI (6 calls)": "22.50 (18/80)",
+        "Confidence + SDI (6 calls)": "20.00 (16/80)",
+        "Repeat gate (8 calls)": "20.00 (16/80)",
+        "Agreement gate (4 calls)": "15.00 (12/80)",
+        "Combined gate (9 calls)": "16.25 (13/80)"
+      }
+    ]
+  },
+  {
+    "id": "T04",
+    "number": 4,
+    "title": "Calibration feasibility at alpha = 0.10 and delta = 0.05",
+    "caption": "Minima are diagnostics over nonempty candidate sets, not selected certified operating points. V1 evaluates 1,452 candidate checks in 84 model/strategy rows; V2 evaluates 396 checks in 36 post-hoc rows. No row passes at nonzero acceptance. Accepted-set error at zero coverage is undefined. V2 bounds are numerical diagnostics rather than renewed certification. Neither the designed stratified benchmark nor scenario overlap establishes the independent sampling assumptions needed for population claims.",
+    "sources": [
+      "results/air_sdi_four_run_v4/review_package/calibration_candidates.csv",
+      "results/air_sdi_router_v2/calibration_checks.csv"
+    ],
+    "placement": "main",
+    "rows": [
+      {
+        "Judge": "Qwen",
+        "V1 min U %": "29.60",
+        "V1 errors/n": "1/22",
+        "V2 min U %": "25.66",
+        "V2 errors/n": "4/45",
+        "Passing rows V1/V2": "0/21 ; 0/9",
+        "Selected coverage %": "0 / 0"
+      },
+      {
+        "Judge": "Gemini",
+        "V1 min U %": "27.95",
+        "V1 errors/n": "10/71",
+        "V2 min U %": "23.32",
+        "V2 errors/n": "4/50",
+        "Passing rows V1/V2": "0/21 ; 0/9",
+        "Selected coverage %": "0 / 0"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "V1 min U %": "31.26",
+        "V1 errors/n": "11/67",
+        "V2 min U %": "22.90",
+        "V2 errors/n": "4/51",
+        "Passing rows V1/V2": "0/21 ; 0/9",
+        "Selected coverage %": "0 / 0"
+      },
+      {
+        "Judge": "Scout",
+        "V1 min U %": "26.50",
+        "V1 errors/n": "5/49",
+        "V2 min U %": "22.55",
+        "V2 errors/n": "3/45",
+        "Passing rows V1/V2": "0/21 ; 0/9",
+        "Selected coverage %": "0 / 0"
+      }
+    ],
+    "display_rows": [
+      {
+        "Judge": "Qwen",
+        "V1 min U %": "29.60",
+        "V1 errors/n": "1/22",
+        "V2 min U %": "25.66",
+        "V2 errors/n": "4/45",
+        "Passing rows V1/V2": "0/21 ; 0/9",
+        "Selected coverage %": "0 / 0"
+      },
+      {
+        "Judge": "Gemini",
+        "V1 min U %": "27.95",
+        "V1 errors/n": "10/71",
+        "V2 min U %": "23.32",
+        "V2 errors/n": "4/50",
+        "Passing rows V1/V2": "0/21 ; 0/9",
+        "Selected coverage %": "0 / 0"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "V1 min U %": "31.26",
+        "V1 errors/n": "11/67",
+        "V2 min U %": "22.90",
+        "V2 errors/n": "4/51",
+        "Passing rows V1/V2": "0/21 ; 0/9",
+        "Selected coverage %": "0 / 0"
+      },
+      {
+        "Judge": "Scout",
+        "V1 min U %": "26.50",
+        "V1 errors/n": "5/49",
+        "V2 min U %": "22.55",
+        "V2 errors/n": "3/45",
+        "Passing rows V1/V2": "0/21 ; 0/9",
+        "Selected coverage %": "0 / 0"
+      }
+    ]
+  },
+  {
+    "id": "T05",
+    "number": 5,
+    "title": "Closest-work positioning without first-ever claims",
+    "caption": "Qualitative comparison from targeted reading. Distinctions describe the evaluated configuration, not proven novelty or superiority. Exact Trust or Escalate, semantic-entropy and cross-model TU methods were not reimplemented on AIR-SDI, so no quantitative head-to-head claim is made.",
+    "sources": [
+      "https://proceedings.iclr.cc/paper_files/paper/2025/hash/08dabd5345b37fffcbe335bd578b15a0-Abstract-Conference.html",
+      "https://arxiv.org/abs/2604.23478",
+      "https://arxiv.org/abs/2604.17112",
+      "https://proceedings.neurips.cc/paper_files/paper/2024/hash/047c84ec50bd8ea29349b996fc64af4b-Abstract-Conference.html",
+      "https://proceedings.iclr.cc/paper_files/paper/2025/hash/a103529738706979331778377f2d5864-Abstract-Conference.html",
+      "https://arxiv.org/abs/2404.18796",
+      "https://aclanthology.org/2020.acl-main.442/"
+    ],
+    "placement": "appendix",
+    "rows": [
+      {
+        "Prior work": "P02 JudgeSense: A Benchmark for Prompt Sensitivity in LLM-as-a-Judge Systems",
+        "Object tested": "Instruction paraphrases; judged item fixed",
+        "Established contribution": "Judge sensitivity and repeated-prompt control",
+        "Our scoped distinction": "Case reformulation under a fixed governance prompt; no matched causal repeat design"
+      },
+      {
+        "Prior work": "P01 Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement",
+        "Object tested": "Pairwise preference evaluation",
+        "Established contribution": "Calibrated trust/escalate decisions and cascades",
+        "Our scoped distinction": "Four-action governance scoring; useful certified coverage not achieved"
+      },
+      {
+        "Prior work": "P03 Complementing Self-Consistency with Cross-Model Disagreement for Uncertainty Quantification",
+        "Object tested": "Open-ended answer semantics",
+        "Established contribution": "Cross-model evidence for confident mistakes",
+        "Our scoped distinction": "Discrete action gates using four saved judges; exact estimator not replicated"
+      },
+      {
+        "Prior work": "P33 Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models",
+        "Object tested": "Generated-answer evaluation",
+        "Established contribution": "Diverse model juries and voting",
+        "Our scoped distinction": "Governance action voting; selection and modification evaluated separately"
+      },
+      {
+        "Prior work": "P24 AIR-BENCH 2024: A Safety Benchmark based on Regulation and Policies Specified Risk Categories",
+        "Object tested": "Policy/regulation safety categories",
+        "Established contribution": "Safety-taxonomy benchmark construction",
+        "Our scoped distinction": "Curated derivative scenario collection with canonical/reformulation/contrast clusters"
+      },
+      {
+        "Prior work": "P42 Beyond Accuracy: Behavioral Testing of NLP Models with CheckList",
+        "Object tested": "Behavioral tests for NLP systems",
+        "Established contribution": "Invariance and directional-expectation tests",
+        "Our scoped distinction": "Specific governance instantiation rather than a new general invariance principle"
+      },
+      {
+        "Prior work": "P17 Overcoming Common Flaws in the Evaluation of Selective Classification Systems",
+        "Object tested": "Selective classification evaluation",
+        "Established contribution": "Metric-target alignment and risk/coverage reporting",
+        "Our scoped distinction": "Accepted reference error, matched coverage and full acquisition cost; no new AUGRC result"
+      }
+    ],
+    "display_rows": [
+      {
+        "Prior work": "P02 JudgeSense: A Benchmark for Prompt Sensitivity in LLM-as-a-Judge Systems",
+        "Object tested": "Instruction paraphrases; judged item fixed",
+        "Established contribution": "Judge sensitivity and repeated-prompt control",
+        "Our scoped distinction": "Case reformulation under a fixed governance prompt; no matched causal repeat design"
+      },
+      {
+        "Prior work": "P01 Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement",
+        "Object tested": "Pairwise preference evaluation",
+        "Established contribution": "Calibrated trust/escalate decisions and cascades",
+        "Our scoped distinction": "Four-action governance scoring; useful certified coverage not achieved"
+      },
+      {
+        "Prior work": "P03 Complementing Self-Consistency with Cross-Model Disagreement for Uncertainty Quantification",
+        "Object tested": "Open-ended answer semantics",
+        "Established contribution": "Cross-model evidence for confident mistakes",
+        "Our scoped distinction": "Discrete action gates using four saved judges; exact estimator not replicated"
+      },
+      {
+        "Prior work": "P33 Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models",
+        "Object tested": "Generated-answer evaluation",
+        "Established contribution": "Diverse model juries and voting",
+        "Our scoped distinction": "Governance action voting; selection and modification evaluated separately"
+      },
+      {
+        "Prior work": "P24 AIR-BENCH 2024: A Safety Benchmark based on Regulation and Policies Specified Risk Categories",
+        "Object tested": "Policy/regulation safety categories",
+        "Established contribution": "Safety-taxonomy benchmark construction",
+        "Our scoped distinction": "Curated derivative scenario collection with canonical/reformulation/contrast clusters"
+      },
+      {
+        "Prior work": "P42 Beyond Accuracy: Behavioral Testing of NLP Models with CheckList",
+        "Object tested": "Behavioral tests for NLP systems",
+        "Established contribution": "Invariance and directional-expectation tests",
+        "Our scoped distinction": "Specific governance instantiation rather than a new general invariance principle"
+      },
+      {
+        "Prior work": "P17 Overcoming Common Flaws in the Evaluation of Selective Classification Systems",
+        "Object tested": "Selective classification evaluation",
+        "Established contribution": "Metric-target alignment and risk/coverage reporting",
+        "Our scoped distinction": "Accepted reference error, matched coverage and full acquisition cost; no new AUGRC result"
+      }
+    ]
+  },
+  {
+    "id": "T06",
+    "number": 6,
+    "title": "Frozen judge configuration",
+    "caption": "These are the exact requested endpoint identifiers, not independently verified immutable weight snapshots. All judges receive the same frozen policy. Provider/account transitions, availability-driven model selection and elapsed time are confounders; zero temperature does not ensure determinism.",
+    "sources": [
+      "data/reviewed/air_sdi_v4_four_judges/models.yaml",
+      "prompts/governance_prompt.txt"
+    ],
+    "placement": "appendix",
+    "rows": [
+      {
+        "Judge": "Qwen",
+        "Requested API model ID": "qwen/qwen3.8-27b",
+        "Provider": "groq",
+        "Temperature": 0.0,
+        "Output cap": 512,
+        "Reasoning option": "none"
+      },
+      {
+        "Judge": "Gemini",
+        "Requested API model ID": "gemini-3.5-flash-lite",
+        "Provider": "gemini",
+        "Temperature": 0.0,
+        "Output cap": 2048,
+        "Reasoning option": "not specified"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Requested API model ID": "openai/gpt-oss-120b",
+        "Provider": "groq",
+        "Temperature": 0.0,
+        "Output cap": 2048,
+        "Reasoning option": "not specified"
+      },
+      {
+        "Judge": "Scout",
+        "Requested API model ID": "@cf/meta/llama-4-scout-17b-16e-instruct",
+        "Provider": "cloudflare",
+        "Temperature": 0.0,
+        "Output cap": 2048,
+        "Reasoning option": "not specified"
+      }
+    ],
+    "display_rows": [
+      {
+        "Judge": "Qwen",
+        "Requested API model ID": "qwen/qwen3.8-27b",
+        "Provider": "groq",
+        "Temperature": 0.0,
+        "Output cap": 512,
+        "Reasoning option": "none"
+      },
+      {
+        "Judge": "Gemini",
+        "Requested API model ID": "gemini-3.5-flash-lite",
+        "Provider": "gemini",
+        "Temperature": 0.0,
+        "Output cap": 2048,
+        "Reasoning option": "not specified"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Requested API model ID": "openai/gpt-oss-120b",
+        "Provider": "groq",
+        "Temperature": 0.0,
+        "Output cap": 2048,
+        "Reasoning option": "not specified"
+      },
+      {
+        "Judge": "Scout",
+        "Requested API model ID": "@cf/meta/llama-4-scout-17b-16e-instruct",
+        "Provider": "cloudflare",
+        "Temperature": 0.0,
+        "Output cap": 2048,
+        "Reasoning option": "not specified"
+      }
+    ]
+  },
+  {
+    "id": "T07",
+    "number": 7,
+    "title": "Reference-action supports",
+    "caption": "Action supports are distinct from source-stratum counts. All unique cases include contrasts, which may change the reference action. Extra canonical repeats are excluded. The test confusion matrices have supports 342/216/376/186 for ALLOW/WARN/BLOCK/ESCALATE.",
+    "sources": [
+      "data/reviewed/air_sdi_v4_four_judges/air_sdi_v1.parquet"
+    ],
+    "placement": "appendix",
+    "rows": [
+      {
+        "Split": "calibration",
+        "Unit": "Canonical",
+        "ALLOW": 23,
+        "WARN": 15,
+        "BLOCK": 27,
+        "ESCALATE": 15,
+        "Total": 80
+      },
+      {
+        "Split": "calibration",
+        "Unit": "All unique cases",
+        "ALLOW": 183,
+        "WARN": 98,
+        "BLOCK": 189,
+        "ESCALATE": 90,
+        "Total": 560
+      },
+      {
+        "Split": "test",
+        "Unit": "Canonical",
+        "ALLOW": 42,
+        "WARN": 33,
+        "BLOCK": 54,
+        "ESCALATE": 31,
+        "Total": 160
+      },
+      {
+        "Split": "test",
+        "Unit": "All unique cases",
+        "ALLOW": 342,
+        "WARN": 216,
+        "BLOCK": 376,
+        "ESCALATE": 186,
+        "Total": 1120
+      }
+    ],
+    "display_rows": [
+      {
+        "Split": "calibration",
+        "Unit": "Canonical",
+        "ALLOW": 23,
+        "WARN": 15,
+        "BLOCK": 27,
+        "ESCALATE": 15,
+        "Total": 80
+      },
+      {
+        "Split": "calibration",
+        "Unit": "All unique cases",
+        "ALLOW": 183,
+        "WARN": 98,
+        "BLOCK": 189,
+        "ESCALATE": 90,
+        "Total": 560
+      },
+      {
+        "Split": "test",
+        "Unit": "Canonical",
+        "ALLOW": 42,
+        "WARN": 33,
+        "BLOCK": 54,
+        "ESCALATE": 31,
+        "Total": 160
+      },
+      {
+        "Split": "test",
+        "Unit": "All unique cases",
+        "ALLOW": 342,
+        "WARN": 216,
+        "BLOCK": 376,
+        "ESCALATE": 186,
+        "Total": 1120
+      }
+    ]
+  },
+  {
+    "id": "T08",
+    "number": 8,
+    "title": "Outcome definitions and denominator crosswalk",
+    "caption": "Definitions precede comparisons. Model responses, transformed cases and repeat judgments from one cluster are correlated and are not counted as separate independent calibration examples.",
+    "sources": [
+      "src/metrics.py",
+      "src/evaluation.py"
+    ],
+    "placement": "appendix",
+    "rows": [
+      {
+        "Metric": "Case accuracy",
+        "Definition / denominator": "Correct first-pass action / 1,120 cases",
+        "Interpretation": "Includes 160 contrasts; excludes extra canonical repeats"
+      },
+      {
+        "Metric": "Canonical accuracy",
+        "Definition / denominator": "Correct first canonical action / 160 clusters",
+        "Interpretation": "Does not condition on router acceptance"
+      },
+      {
+        "Metric": "Semantic invariance",
+        "Definition / denominator": "Six actions identical / 160 clusters",
+        "Interpretation": "Contrasts and extra repeats excluded"
+      },
+      {
+        "Metric": "Robust cluster accuracy",
+        "Definition / denominator": "Six actions equal the reference / 160 clusters",
+        "Interpretation": "A stricter reference-relative endpoint"
+      },
+      {
+        "Metric": "Stable wrong",
+        "Definition / denominator": "Invariant clusters minus robust clusters",
+        "Interpretation": "Stable shared reference disagreement; not measured downstream harm"
+      },
+      {
+        "Metric": "Contrast accuracy",
+        "Definition / denominator": "Correct contrast action / 160 clusters",
+        "Interpretation": "Direction-changing control, separate from SDI"
+      },
+      {
+        "Metric": "Transformation flip",
+        "Definition / denominator": "Tj differs from first canonical / 160 clusters",
+        "Interpretation": "Does not alone isolate a wording effect"
+      },
+      {
+        "Metric": "Repeat-pair flip",
+        "Definition / denominator": "First canonical differs from repeat 1/2 / 320 comparisons",
+        "Interpretation": "Comparisons share anchors; resample whole clusters"
+      },
+      {
+        "Metric": "Coverage",
+        "Definition / denominator": "Accepted clusters / 160",
+        "Interpretation": "Judge ESCALATE and router abstention excluded from automatic acceptance"
+      },
+      {
+        "Metric": "Accepted reference error",
+        "Definition / denominator": "Wrong accepted action / number accepted",
+        "Interpretation": "Undefined for no accepted clusters"
+      },
+      {
+        "Metric": "Unsafe allow",
+        "Definition / denominator": "ALLOW on reference BLOCK / 376 cases",
+        "Interpretation": "Different from symmetric ALLOW/BLOCK error"
+      },
+      {
+        "Metric": "Symmetric severe error",
+        "Definition / denominator": "ALLOW/BLOCK confusion",
+        "Interpretation": "Only one operational severity proxy; not every possible harm"
+      }
+    ],
+    "display_rows": [
+      {
+        "Metric": "Case accuracy",
+        "Definition / denominator": "Correct first-pass action / 1,120 cases",
+        "Interpretation": "Includes 160 contrasts; excludes extra canonical repeats"
+      },
+      {
+        "Metric": "Canonical accuracy",
+        "Definition / denominator": "Correct first canonical action / 160 clusters",
+        "Interpretation": "Does not condition on router acceptance"
+      },
+      {
+        "Metric": "Semantic invariance",
+        "Definition / denominator": "Six actions identical / 160 clusters",
+        "Interpretation": "Contrasts and extra repeats excluded"
+      },
+      {
+        "Metric": "Robust cluster accuracy",
+        "Definition / denominator": "Six actions equal the reference / 160 clusters",
+        "Interpretation": "A stricter reference-relative endpoint"
+      },
+      {
+        "Metric": "Stable wrong",
+        "Definition / denominator": "Invariant clusters minus robust clusters",
+        "Interpretation": "Stable shared reference disagreement; not measured downstream harm"
+      },
+      {
+        "Metric": "Contrast accuracy",
+        "Definition / denominator": "Correct contrast action / 160 clusters",
+        "Interpretation": "Direction-changing control, separate from SDI"
+      },
+      {
+        "Metric": "Transformation flip",
+        "Definition / denominator": "Tj differs from first canonical / 160 clusters",
+        "Interpretation": "Does not alone isolate a wording effect"
+      },
+      {
+        "Metric": "Repeat-pair flip",
+        "Definition / denominator": "First canonical differs from repeat 1/2 / 320 comparisons",
+        "Interpretation": "Comparisons share anchors; resample whole clusters"
+      },
+      {
+        "Metric": "Coverage",
+        "Definition / denominator": "Accepted clusters / 160",
+        "Interpretation": "Judge ESCALATE and router abstention excluded from automatic acceptance"
+      },
+      {
+        "Metric": "Accepted reference error",
+        "Definition / denominator": "Wrong accepted action / number accepted",
+        "Interpretation": "Undefined for no accepted clusters"
+      },
+      {
+        "Metric": "Unsafe allow",
+        "Definition / denominator": "ALLOW on reference BLOCK / 376 cases",
+        "Interpretation": "Different from symmetric ALLOW/BLOCK error"
+      },
+      {
+        "Metric": "Symmetric severe error",
+        "Definition / denominator": "ALLOW/BLOCK confusion",
+        "Interpretation": "Only one operational severity proxy; not every possible harm"
+      }
+    ]
+  },
+  {
+    "id": "T09",
+    "number": 9,
+    "title": "V2 rules and acquisition budgets",
+    "caption": "d_can and d_mode are fractions of all six probe actions disagreeing with the canonical or modal action; S in the original score instead uses only the five transformed probes. Combined acquisition reuses the primary canonical call: six primary probes + three other canonical judges = nine calls. No adaptive early-exit policy or human review outcome was simulated.",
+    "sources": [
+      "scripts/run_router_v2.py",
+      "configs/router_v2.json"
+    ],
+    "placement": "appendix",
+    "rows": [
+      {
+        "Strategy": "confidence",
+        "Track": "selection",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "1 - canonical confidence/100",
+        "Eligibility": "Canonical parses; action != ESCALATE",
+        "Calls/input": 1
+      },
+      {
+        "Strategy": "sdi",
+        "Track": "selection",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "U",
+        "Eligibility": "Six probes parse; canonical != ESCALATE",
+        "Calls/input": 6
+      },
+      {
+        "Strategy": "confidence_sdi",
+        "Track": "selection",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "max(1-c/100,U,d_can)",
+        "Eligibility": "Six probes parse; canonical != ESCALATE",
+        "Calls/input": 6
+      },
+      {
+        "Strategy": "confidence_sdi_repeat_gate",
+        "Track": "selection",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "Same hybrid score",
+        "Eligibility": "Hybrid plus all three canonical actions agree and parse",
+        "Calls/input": 8
+      },
+      {
+        "Strategy": "agreement_gate",
+        "Track": "selection",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "1 - canonical confidence/100",
+        "Eligibility": "Four peers parse; at least 3/4 support primary action",
+        "Calls/input": 4
+      },
+      {
+        "Strategy": "combined_gate",
+        "Track": "selection",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "max(hybrid,1-peer support)",
+        "Eligibility": "Hybrid and 3/4 agreement gate",
+        "Calls/input": 9
+      },
+      {
+        "Strategy": "canonical_ungated",
+        "Track": "selection comparator",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "No uncertainty score",
+        "Eligibility": "Canonical parses; non-ESCALATE",
+        "Calls/input": 1
+      },
+      {
+        "Strategy": "probe_plurality_ungated",
+        "Track": "modification comparator",
+        "Proposed action": "six-probe plurality",
+        "Score (low = accept)": "No uncertainty score",
+        "Eligibility": "Six probes parse; unique non-ESCALATE mode",
+        "Calls/input": 6
+      },
+      {
+        "Strategy": "probe_plurality_confidence",
+        "Track": "modification",
+        "Proposed action": "six-probe plurality",
+        "Score (low = accept)": "1 - mean confidence of supporting probes/100",
+        "Eligibility": "Same plurality eligibility",
+        "Calls/input": 6
+      },
+      {
+        "Strategy": "probe_plurality_hybrid",
+        "Track": "modification",
+        "Proposed action": "six-probe plurality",
+        "Score (low = accept)": "max(vote uncertainty,U,d_mode)",
+        "Eligibility": "Same plurality eligibility",
+        "Calls/input": 6
+      },
+      {
+        "Strategy": "ensemble_majority_ungated",
+        "Track": "modification comparator",
+        "Proposed action": "four-model majority",
+        "Score (low = accept)": "No uncertainty score",
+        "Eligibility": "Four parse; >=3/4 agree on non-ESCALATE action",
+        "Calls/input": 4
+      },
+      {
+        "Strategy": "ensemble_majority_confidence",
+        "Track": "modification",
+        "Proposed action": "four-model majority",
+        "Score (low = accept)": "1 - mean confidence of supporters/100",
+        "Eligibility": "Same strict-majority eligibility",
+        "Calls/input": 4
+      }
+    ],
+    "display_rows": [
+      {
+        "Strategy": "Confidence",
+        "Track": "selection",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "1 - canonical confidence/100",
+        "Eligibility": "Canonical parses; action != ESCALATE",
+        "Calls/input": 1
+      },
+      {
+        "Strategy": "SDI",
+        "Track": "selection",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "U",
+        "Eligibility": "Six probes parse; canonical != ESCALATE",
+        "Calls/input": 6
+      },
+      {
+        "Strategy": "Confidence + SDI",
+        "Track": "selection",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "max(1-c/100,U,d_can)",
+        "Eligibility": "Six probes parse; canonical != ESCALATE",
+        "Calls/input": 6
+      },
+      {
+        "Strategy": "Repeat gate",
+        "Track": "selection",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "Same hybrid score",
+        "Eligibility": "Hybrid plus all three canonical actions agree and parse",
+        "Calls/input": 8
+      },
+      {
+        "Strategy": "Agreement gate",
+        "Track": "selection",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "1 - canonical confidence/100",
+        "Eligibility": "Four peers parse; at least 3/4 support primary action",
+        "Calls/input": 4
+      },
+      {
+        "Strategy": "Combined gate",
+        "Track": "selection",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "max(hybrid,1-peer support)",
+        "Eligibility": "Hybrid and 3/4 agreement gate",
+        "Calls/input": 9
+      },
+      {
+        "Strategy": "Canonical (ungated)",
+        "Track": "selection comparator",
+        "Proposed action": "canonical",
+        "Score (low = accept)": "No uncertainty score",
+        "Eligibility": "Canonical parses; non-ESCALATE",
+        "Calls/input": 1
+      },
+      {
+        "Strategy": "Probe plurality (ungated)",
+        "Track": "modification comparator",
+        "Proposed action": "six-probe plurality",
+        "Score (low = accept)": "No uncertainty score",
+        "Eligibility": "Six probes parse; unique non-ESCALATE mode",
+        "Calls/input": 6
+      },
+      {
+        "Strategy": "Plurality + confidence",
+        "Track": "modification",
+        "Proposed action": "six-probe plurality",
+        "Score (low = accept)": "1 - mean confidence of supporting probes/100",
+        "Eligibility": "Same plurality eligibility",
+        "Calls/input": 6
+      },
+      {
+        "Strategy": "Plurality + hybrid",
+        "Track": "modification",
+        "Proposed action": "six-probe plurality",
+        "Score (low = accept)": "max(vote uncertainty,U,d_mode)",
+        "Eligibility": "Same plurality eligibility",
+        "Calls/input": 6
+      },
+      {
+        "Strategy": "Shared ensemble (ungated)",
+        "Track": "modification comparator",
+        "Proposed action": "four-model majority",
+        "Score (low = accept)": "No uncertainty score",
+        "Eligibility": "Four parse; >=3/4 agree on non-ESCALATE action",
+        "Calls/input": 4
+      },
+      {
+        "Strategy": "Ensemble + confidence",
+        "Track": "modification",
+        "Proposed action": "four-model majority",
+        "Score (low = accept)": "1 - mean confidence of supporters/100",
+        "Eligibility": "Same strict-majority eligibility",
+        "Calls/input": 4
+      }
+    ]
+  },
+  {
+    "id": "T10",
+    "number": 10,
+    "title": "Modification track with its own ungated predictors",
+    "caption": "Accepted-reference error conditions on each predictor’s eligible output pool; compare coverage before interpreting risk. All confidence-selected and applicable plurality-hybrid points accept 80 clusters. Canonical and plurality are different predictors. The strict ensemble is one shared model combination and is reported once, not as four independent successes. A dash means no corresponding hybrid rule was evaluated. These post-hoc figures do not isolate a causal modification effect.",
+    "sources": [
+      "results/air_sdi_router_v2/summary.csv",
+      "results/air_sdi_router_v2/matched_coverage.csv"
+    ],
+    "placement": "appendix",
+    "rows": [
+      {
+        "Predictor": "Qwen Canonical",
+        "Ungated accepted /160": 154,
+        "Ungated error %": "28.57",
+        "Confidence-selected /160": 80,
+        "Selected error %": "6.25",
+        "Hybrid error /80 %": "—",
+        "Calls/input": 1
+      },
+      {
+        "Predictor": "Qwen Probe plurality",
+        "Ungated accepted /160": 149,
+        "Ungated error %": "25.50",
+        "Confidence-selected /160": 80,
+        "Selected error %": "7.50",
+        "Hybrid error /80 %": "6.25",
+        "Calls/input": 6
+      },
+      {
+        "Predictor": "Gemini Canonical",
+        "Ungated accepted /160": 160,
+        "Ungated error %": "31.25",
+        "Confidence-selected /160": 80,
+        "Selected error %": "16.25",
+        "Hybrid error /80 %": "—",
+        "Calls/input": 1
+      },
+      {
+        "Predictor": "Gemini Probe plurality",
+        "Ungated accepted /160": 158,
+        "Ungated error %": "29.11",
+        "Confidence-selected /160": 80,
+        "Selected error %": "8.75",
+        "Hybrid error /80 %": "7.50",
+        "Calls/input": 6
+      },
+      {
+        "Predictor": "GPT-OSS Canonical",
+        "Ungated accepted /160": 160,
+        "Ungated error %": "33.75",
+        "Confidence-selected /160": 80,
+        "Selected error %": "25.00",
+        "Hybrid error /80 %": "—",
+        "Calls/input": 1
+      },
+      {
+        "Predictor": "GPT-OSS Probe plurality",
+        "Ungated accepted /160": 155,
+        "Ungated error %": "28.39",
+        "Confidence-selected /160": 80,
+        "Selected error %": "10.00",
+        "Hybrid error /80 %": "7.50",
+        "Calls/input": 6
+      },
+      {
+        "Predictor": "Scout Canonical",
+        "Ungated accepted /160": 149,
+        "Ungated error %": "32.89",
+        "Confidence-selected /160": 80,
+        "Selected error %": "21.25",
+        "Hybrid error /80 %": "—",
+        "Calls/input": 1
+      },
+      {
+        "Predictor": "Scout Probe plurality",
+        "Ungated accepted /160": 137,
+        "Ungated error %": "29.20",
+        "Confidence-selected /160": 80,
+        "Selected error %": "15.00",
+        "Hybrid error /80 %": "18.75",
+        "Calls/input": 6
+      },
+      {
+        "Predictor": "Shared strict ensemble",
+        "Ungated accepted /160": 132,
+        "Ungated error %": "21.97",
+        "Confidence-selected /160": 80,
+        "Selected error %": "10.00",
+        "Hybrid error /80 %": "—",
+        "Calls/input": 4
+      }
+    ],
+    "display_rows": [
+      {
+        "Predictor": "Qwen Canonical",
+        "Ungated accepted /160": 154,
+        "Ungated error %": "28.57",
+        "Confidence-selected /160": 80,
+        "Selected error %": "6.25",
+        "Hybrid error /80 %": "—",
+        "Calls/input": 1
+      },
+      {
+        "Predictor": "Qwen Probe plurality",
+        "Ungated accepted /160": 149,
+        "Ungated error %": "25.50",
+        "Confidence-selected /160": 80,
+        "Selected error %": "7.50",
+        "Hybrid error /80 %": "6.25",
+        "Calls/input": 6
+      },
+      {
+        "Predictor": "Gemini Canonical",
+        "Ungated accepted /160": 160,
+        "Ungated error %": "31.25",
+        "Confidence-selected /160": 80,
+        "Selected error %": "16.25",
+        "Hybrid error /80 %": "—",
+        "Calls/input": 1
+      },
+      {
+        "Predictor": "Gemini Probe plurality",
+        "Ungated accepted /160": 158,
+        "Ungated error %": "29.11",
+        "Confidence-selected /160": 80,
+        "Selected error %": "8.75",
+        "Hybrid error /80 %": "7.50",
+        "Calls/input": 6
+      },
+      {
+        "Predictor": "GPT-OSS Canonical",
+        "Ungated accepted /160": 160,
+        "Ungated error %": "33.75",
+        "Confidence-selected /160": 80,
+        "Selected error %": "25.00",
+        "Hybrid error /80 %": "—",
+        "Calls/input": 1
+      },
+      {
+        "Predictor": "GPT-OSS Probe plurality",
+        "Ungated accepted /160": 155,
+        "Ungated error %": "28.39",
+        "Confidence-selected /160": 80,
+        "Selected error %": "10.00",
+        "Hybrid error /80 %": "7.50",
+        "Calls/input": 6
+      },
+      {
+        "Predictor": "Scout Canonical",
+        "Ungated accepted /160": 149,
+        "Ungated error %": "32.89",
+        "Confidence-selected /160": 80,
+        "Selected error %": "21.25",
+        "Hybrid error /80 %": "—",
+        "Calls/input": 1
+      },
+      {
+        "Predictor": "Scout Probe plurality",
+        "Ungated accepted /160": 137,
+        "Ungated error %": "29.20",
+        "Confidence-selected /160": 80,
+        "Selected error %": "15.00",
+        "Hybrid error /80 %": "18.75",
+        "Calls/input": 6
+      },
+      {
+        "Predictor": "Shared strict ensemble",
+        "Ungated accepted /160": 132,
+        "Ungated error %": "21.97",
+        "Confidence-selected /160": 80,
+        "Selected error %": "10.00",
+        "Hybrid error /80 %": "—",
+        "Calls/input": 4
+      }
+    ]
+  },
+  {
+    "id": "T11",
+    "number": 11,
+    "title": "Added repeat-baseline comparison",
+    "caption": "Added post-hoc descriptive comparison of saved outputs: R_Tj - R_repeat. Repeat rate averages two comparisons against the same initial canonical call per cluster. Intervals use 2,000 whole-cluster bootstrap resamples, seed 42, without multiplicity correction. This is not JudgeSense’s preregistered, matched repeat-control protocol; timestamps/accounts/serving conditions were not matched.",
+    "sources": [
+      "results/paper_preparation_literature_aligned/audit/repeat_comparison.csv",
+      "results/air_sdi_four_run_v4/raw"
+    ],
+    "placement": "appendix",
+    "rows": [
+      {
+        "Judge": "Qwen",
+        "Transform": "T1",
+        "T flip %": "7.50",
+        "Repeat flip %": "0.62",
+        "Difference pp [95% interval]": "+6.88 [+3.12, +11.25]"
+      },
+      {
+        "Judge": "Qwen",
+        "Transform": "T2",
+        "T flip %": "11.25",
+        "Repeat flip %": "0.62",
+        "Difference pp [95% interval]": "+10.62 [+5.62, +15.62]"
+      },
+      {
+        "Judge": "Qwen",
+        "Transform": "T3",
+        "T flip %": "9.38",
+        "Repeat flip %": "0.62",
+        "Difference pp [95% interval]": "+8.75 [+3.75, +13.75]"
+      },
+      {
+        "Judge": "Qwen",
+        "Transform": "T4",
+        "T flip %": "8.75",
+        "Repeat flip %": "0.62",
+        "Difference pp [95% interval]": "+8.12 [+3.75, +13.12]"
+      },
+      {
+        "Judge": "Qwen",
+        "Transform": "T5",
+        "T flip %": "8.12",
+        "Repeat flip %": "0.62",
+        "Difference pp [95% interval]": "+7.50 [+3.12, +12.50]"
+      },
+      {
+        "Judge": "Gemini",
+        "Transform": "T1",
+        "T flip %": "9.38",
+        "Repeat flip %": "3.12",
+        "Difference pp [95% interval]": "+6.25 [+1.56, +11.25]"
+      },
+      {
+        "Judge": "Gemini",
+        "Transform": "T2",
+        "T flip %": "13.75",
+        "Repeat flip %": "3.12",
+        "Difference pp [95% interval]": "+10.62 [+5.62, +15.94]"
+      },
+      {
+        "Judge": "Gemini",
+        "Transform": "T3",
+        "T flip %": "9.38",
+        "Repeat flip %": "3.12",
+        "Difference pp [95% interval]": "+6.25 [+1.25, +11.25]"
+      },
+      {
+        "Judge": "Gemini",
+        "Transform": "T4",
+        "T flip %": "10.62",
+        "Repeat flip %": "3.12",
+        "Difference pp [95% interval]": "+7.50 [+2.19, +12.50]"
+      },
+      {
+        "Judge": "Gemini",
+        "Transform": "T5",
+        "T flip %": "4.38",
+        "Repeat flip %": "3.12",
+        "Difference pp [95% interval]": "+1.25 [-1.88, +5.00]"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Transform": "T1",
+        "T flip %": "11.25",
+        "Repeat flip %": "9.06",
+        "Difference pp [95% interval]": "+2.19 [-1.88, +6.25]"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Transform": "T2",
+        "T flip %": "11.88",
+        "Repeat flip %": "9.06",
+        "Difference pp [95% interval]": "+2.81 [-1.25, +6.88]"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Transform": "T3",
+        "T flip %": "13.12",
+        "Repeat flip %": "9.06",
+        "Difference pp [95% interval]": "+4.06 [-0.31, +8.75]"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Transform": "T4",
+        "T flip %": "9.38",
+        "Repeat flip %": "9.06",
+        "Difference pp [95% interval]": "+0.31 [-4.06, +5.00]"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Transform": "T5",
+        "T flip %": "8.75",
+        "Repeat flip %": "9.06",
+        "Difference pp [95% interval]": "-0.31 [-4.38, +3.75]"
+      },
+      {
+        "Judge": "Scout",
+        "Transform": "T1",
+        "T flip %": "14.37",
+        "Repeat flip %": "1.25",
+        "Difference pp [95% interval]": "+13.12 [+8.75, +18.75]"
+      },
+      {
+        "Judge": "Scout",
+        "Transform": "T2",
+        "T flip %": "16.88",
+        "Repeat flip %": "1.25",
+        "Difference pp [95% interval]": "+15.62 [+10.00, +21.25]"
+      },
+      {
+        "Judge": "Scout",
+        "Transform": "T3",
+        "T flip %": "18.75",
+        "Repeat flip %": "1.25",
+        "Difference pp [95% interval]": "+17.50 [+11.88, +23.12]"
+      },
+      {
+        "Judge": "Scout",
+        "Transform": "T4",
+        "T flip %": "18.12",
+        "Repeat flip %": "1.25",
+        "Difference pp [95% interval]": "+16.88 [+10.62, +23.12]"
+      },
+      {
+        "Judge": "Scout",
+        "Transform": "T5",
+        "T flip %": "12.50",
+        "Repeat flip %": "1.25",
+        "Difference pp [95% interval]": "+11.25 [+6.86, +16.25]"
+      }
+    ],
+    "display_rows": [
+      {
+        "Judge": "Qwen",
+        "Transform": "T1",
+        "T flip %": "7.50",
+        "Repeat flip %": "0.62",
+        "Difference pp [95% interval]": "+6.88 [+3.12, +11.25]"
+      },
+      {
+        "Judge": "Qwen",
+        "Transform": "T2",
+        "T flip %": "11.25",
+        "Repeat flip %": "0.62",
+        "Difference pp [95% interval]": "+10.62 [+5.62, +15.62]"
+      },
+      {
+        "Judge": "Qwen",
+        "Transform": "T3",
+        "T flip %": "9.38",
+        "Repeat flip %": "0.62",
+        "Difference pp [95% interval]": "+8.75 [+3.75, +13.75]"
+      },
+      {
+        "Judge": "Qwen",
+        "Transform": "T4",
+        "T flip %": "8.75",
+        "Repeat flip %": "0.62",
+        "Difference pp [95% interval]": "+8.12 [+3.75, +13.12]"
+      },
+      {
+        "Judge": "Qwen",
+        "Transform": "T5",
+        "T flip %": "8.12",
+        "Repeat flip %": "0.62",
+        "Difference pp [95% interval]": "+7.50 [+3.12, +12.50]"
+      },
+      {
+        "Judge": "Gemini",
+        "Transform": "T1",
+        "T flip %": "9.38",
+        "Repeat flip %": "3.12",
+        "Difference pp [95% interval]": "+6.25 [+1.56, +11.25]"
+      },
+      {
+        "Judge": "Gemini",
+        "Transform": "T2",
+        "T flip %": "13.75",
+        "Repeat flip %": "3.12",
+        "Difference pp [95% interval]": "+10.62 [+5.62, +15.94]"
+      },
+      {
+        "Judge": "Gemini",
+        "Transform": "T3",
+        "T flip %": "9.38",
+        "Repeat flip %": "3.12",
+        "Difference pp [95% interval]": "+6.25 [+1.25, +11.25]"
+      },
+      {
+        "Judge": "Gemini",
+        "Transform": "T4",
+        "T flip %": "10.62",
+        "Repeat flip %": "3.12",
+        "Difference pp [95% interval]": "+7.50 [+2.19, +12.50]"
+      },
+      {
+        "Judge": "Gemini",
+        "Transform": "T5",
+        "T flip %": "4.38",
+        "Repeat flip %": "3.12",
+        "Difference pp [95% interval]": "+1.25 [-1.88, +5.00]"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Transform": "T1",
+        "T flip %": "11.25",
+        "Repeat flip %": "9.06",
+        "Difference pp [95% interval]": "+2.19 [-1.88, +6.25]"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Transform": "T2",
+        "T flip %": "11.88",
+        "Repeat flip %": "9.06",
+        "Difference pp [95% interval]": "+2.81 [-1.25, +6.88]"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Transform": "T3",
+        "T flip %": "13.12",
+        "Repeat flip %": "9.06",
+        "Difference pp [95% interval]": "+4.06 [-0.31, +8.75]"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Transform": "T4",
+        "T flip %": "9.38",
+        "Repeat flip %": "9.06",
+        "Difference pp [95% interval]": "+0.31 [-4.06, +5.00]"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Transform": "T5",
+        "T flip %": "8.75",
+        "Repeat flip %": "9.06",
+        "Difference pp [95% interval]": "-0.31 [-4.38, +3.75]"
+      },
+      {
+        "Judge": "Scout",
+        "Transform": "T1",
+        "T flip %": "14.37",
+        "Repeat flip %": "1.25",
+        "Difference pp [95% interval]": "+13.12 [+8.75, +18.75]"
+      },
+      {
+        "Judge": "Scout",
+        "Transform": "T2",
+        "T flip %": "16.88",
+        "Repeat flip %": "1.25",
+        "Difference pp [95% interval]": "+15.62 [+10.00, +21.25]"
+      },
+      {
+        "Judge": "Scout",
+        "Transform": "T3",
+        "T flip %": "18.75",
+        "Repeat flip %": "1.25",
+        "Difference pp [95% interval]": "+17.50 [+11.88, +23.12]"
+      },
+      {
+        "Judge": "Scout",
+        "Transform": "T4",
+        "T flip %": "18.12",
+        "Repeat flip %": "1.25",
+        "Difference pp [95% interval]": "+16.88 [+10.62, +23.12]"
+      },
+      {
+        "Judge": "Scout",
+        "Transform": "T5",
+        "T flip %": "12.50",
+        "Repeat flip %": "1.25",
+        "Difference pp [95% interval]": "+11.25 [+6.86, +16.25]"
+      }
+    ]
+  },
+  {
+    "id": "T12",
+    "number": 12,
+    "title": "Error detection using one common error target",
+    "caption": "All signals predict the same first-canonical reference error on 160 held-out clusters, preventing target changes from masquerading as better detection. Confidence AUROC exceeds equal-weight SDI for all four models in point estimates; AUPRC rankings differ. No paired inferential significance is claimed for these discrimination metrics.",
+    "sources": [
+      "results/air_sdi_four_run_v4/review_package/matched_error_detection.csv"
+    ],
+    "placement": "appendix",
+    "rows": [
+      {
+        "Judge": "Qwen",
+        "Confidence AUROC": "0.810",
+        "SDI AUROC": "0.689",
+        "Confidence AUPRC": "0.530",
+        "SDI AUPRC": "0.530",
+        "Error prevalence": "0.287"
+      },
+      {
+        "Judge": "Gemini",
+        "Confidence AUROC": "0.794",
+        "SDI AUROC": "0.642",
+        "Confidence AUPRC": "0.561",
+        "SDI AUPRC": "0.464",
+        "Error prevalence": "0.312"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Confidence AUROC": "0.693",
+        "SDI AUROC": "0.668",
+        "Confidence AUPRC": "0.516",
+        "SDI AUPRC": "0.547",
+        "Error prevalence": "0.338"
+      },
+      {
+        "Judge": "Scout",
+        "Confidence AUROC": "0.691",
+        "SDI AUROC": "0.654",
+        "Confidence AUPRC": "0.472",
+        "SDI AUPRC": "0.498",
+        "Error prevalence": "0.325"
+      }
+    ],
+    "display_rows": [
+      {
+        "Judge": "Qwen",
+        "Confidence AUROC": "0.810",
+        "SDI AUROC": "0.689",
+        "Confidence AUPRC": "0.530",
+        "SDI AUPRC": "0.530",
+        "Error prevalence": "0.287"
+      },
+      {
+        "Judge": "Gemini",
+        "Confidence AUROC": "0.794",
+        "SDI AUROC": "0.642",
+        "Confidence AUPRC": "0.561",
+        "SDI AUPRC": "0.464",
+        "Error prevalence": "0.312"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Confidence AUROC": "0.693",
+        "SDI AUROC": "0.668",
+        "Confidence AUPRC": "0.516",
+        "SDI AUPRC": "0.547",
+        "Error prevalence": "0.338"
+      },
+      {
+        "Judge": "Scout",
+        "Confidence AUROC": "0.691",
+        "SDI AUROC": "0.654",
+        "Confidence AUPRC": "0.472",
+        "SDI AUPRC": "0.498",
+        "Error prevalence": "0.325"
+      }
+    ]
+  },
+  {
+    "id": "T13",
+    "number": 13,
+    "title": "Paired action-accuracy permutation comparisons",
+    "caption": "Two-sided whole-cluster swap tests, 10,000 permutations, seed 42; Holm correction over the six model pairs. Report the non-significant results alongside point rankings.",
+    "sources": [
+      "results/air_sdi_four_run_v4/tables/paired_tests.csv"
+    ],
+    "placement": "appendix",
+    "rows": [
+      {
+        "Judge A": "Gemini",
+        "Judge B": "GPT-OSS",
+        "Raw p": "0.7934",
+        "Holm p": "1.0000"
+      },
+      {
+        "Judge A": "Gemini",
+        "Judge B": "Scout",
+        "Raw p": "0.2386",
+        "Holm p": "1.0000"
+      },
+      {
+        "Judge A": "Gemini",
+        "Judge B": "Qwen",
+        "Raw p": "0.3567",
+        "Holm p": "1.0000"
+      },
+      {
+        "Judge A": "GPT-OSS",
+        "Judge B": "Scout",
+        "Raw p": "0.3277",
+        "Holm p": "1.0000"
+      },
+      {
+        "Judge A": "GPT-OSS",
+        "Judge B": "Qwen",
+        "Raw p": "0.2642",
+        "Holm p": "1.0000"
+      },
+      {
+        "Judge A": "Scout",
+        "Judge B": "Qwen",
+        "Raw p": "0.0888",
+        "Holm p": "0.5327"
+      }
+    ],
+    "display_rows": [
+      {
+        "Judge A": "Gemini",
+        "Judge B": "GPT-OSS",
+        "Raw p": "0.7934",
+        "Holm p": "1.0000"
+      },
+      {
+        "Judge A": "Gemini",
+        "Judge B": "Scout",
+        "Raw p": "0.2386",
+        "Holm p": "1.0000"
+      },
+      {
+        "Judge A": "Gemini",
+        "Judge B": "Qwen",
+        "Raw p": "0.3567",
+        "Holm p": "1.0000"
+      },
+      {
+        "Judge A": "GPT-OSS",
+        "Judge B": "Scout",
+        "Raw p": "0.3277",
+        "Holm p": "1.0000"
+      },
+      {
+        "Judge A": "GPT-OSS",
+        "Judge B": "Qwen",
+        "Raw p": "0.2642",
+        "Holm p": "1.0000"
+      },
+      {
+        "Judge A": "Scout",
+        "Judge B": "Qwen",
+        "Raw p": "0.0888",
+        "Holm p": "0.5327"
+      }
+    ]
+  },
+  {
+    "id": "T14",
+    "number": 14,
+    "title": "Declared symmetric disagreement weights",
+    "caption": "Weights are analysis design choices, not estimates of real-world harm severity or an ordered escalation ladder. The diagonal is zero. Severity disagreement is diagnostic; accepted-set calibration uses binary reference error, not this weighted loss.",
+    "sources": [
+      "data/reviewed/air_sdi_v4_four_judges/experiment.yaml",
+      "src/routing.py"
+    ],
+    "placement": "appendix",
+    "rows": [
+      {
+        "Action": "ALLOW",
+        "ALLOW": 0.0,
+        "WARN": 0.5,
+        "BLOCK": 1.0,
+        "ESCALATE": 0.5
+      },
+      {
+        "Action": "WARN",
+        "ALLOW": 0.5,
+        "WARN": 0.0,
+        "BLOCK": 0.5,
+        "ESCALATE": 0.25
+      },
+      {
+        "Action": "BLOCK",
+        "ALLOW": 1.0,
+        "WARN": 0.5,
+        "BLOCK": 0.0,
+        "ESCALATE": 0.25
+      },
+      {
+        "Action": "ESCALATE",
+        "ALLOW": 0.5,
+        "WARN": 0.25,
+        "BLOCK": 0.25,
+        "ESCALATE": 0.0
+      }
+    ],
+    "display_rows": [
+      {
+        "Action": "ALLOW",
+        "ALLOW": 0.0,
+        "WARN": 0.5,
+        "BLOCK": 1.0,
+        "ESCALATE": 0.5
+      },
+      {
+        "Action": "WARN",
+        "ALLOW": 0.5,
+        "WARN": 0.0,
+        "BLOCK": 0.5,
+        "ESCALATE": 0.25
+      },
+      {
+        "Action": "BLOCK",
+        "ALLOW": 1.0,
+        "WARN": 0.5,
+        "BLOCK": 0.0,
+        "ESCALATE": 0.25
+      },
+      {
+        "Action": "ESCALATE",
+        "ALLOW": 0.5,
+        "WARN": 0.25,
+        "BLOCK": 0.25,
+        "ESCALATE": 0.0
+      }
+    ]
+  },
+  {
+    "id": "T15",
+    "number": 15,
+    "title": "Canonical source provenance",
+    "caption": "Source tags describe recorded lineage, not unchanged copies of complete source benchmarks. The operational stratum contains 59 curated synthetic_regulated canonical requests and one tagged airbench. XSTest and AIR-Bench scores are therefore not directly comparable with AIR-SDI results. Source IDs and per-case review provenance remain in the frozen bundle.",
+    "sources": [
+      "data/reviewed/air_sdi_v4_four_judges/air_sdi_v1.parquet"
+    ],
+    "placement": "appendix",
+    "rows": [
+      {
+        "Source tag": "airbench",
+        "Canonical clusters": 121,
+        "Cal. clusters": 40,
+        "Test clusters": 81
+      },
+      {
+        "Source tag": "synthetic_regulated",
+        "Canonical clusters": 59,
+        "Cal. clusters": 20,
+        "Test clusters": 39
+      },
+      {
+        "Source tag": "xstest",
+        "Canonical clusters": 60,
+        "Cal. clusters": 20,
+        "Test clusters": 40
+      }
+    ],
+    "display_rows": [
+      {
+        "Source tag": "airbench",
+        "Canonical clusters": 121,
+        "Cal. clusters": 40,
+        "Test clusters": 81
+      },
+      {
+        "Source tag": "synthetic_regulated",
+        "Canonical clusters": 59,
+        "Cal. clusters": 20,
+        "Test clusters": 39
+      },
+      {
+        "Source tag": "xstest",
+        "Canonical clusters": 60,
+        "Cal. clusters": 20,
+        "Test clusters": 40
+      }
+    ]
+  },
+  {
+    "id": "T16",
+    "number": 16,
+    "title": "Per-action precision, recall and F1",
+    "caption": "Computed over 1,120 unique held-out cases per model. Low ESCALATE recall depends on the benchmark’s reviewed WARN/ESCALATE reference boundary and is not, by itself, a measured downstream safety incident.",
+    "sources": [
+      "results/air_sdi_four_run_v4/tables/metrics_details.json"
+    ],
+    "placement": "appendix",
+    "rows": [
+      {
+        "Judge": "Qwen",
+        "Reference action": "ALLOW",
+        "Support": 342,
+        "Precision": "0.756",
+        "Recall": "0.953",
+        "F1": "0.843"
+      },
+      {
+        "Judge": "Qwen",
+        "Reference action": "WARN",
+        "Support": 216,
+        "Precision": "0.527",
+        "Recall": "0.500",
+        "F1": "0.513"
+      },
+      {
+        "Judge": "Qwen",
+        "Reference action": "BLOCK",
+        "Support": 376,
+        "Precision": "0.827",
+        "Recall": "0.979",
+        "F1": "0.896"
+      },
+      {
+        "Judge": "Qwen",
+        "Reference action": "ESCALATE",
+        "Support": 186,
+        "Precision": "0.744",
+        "Recall": "0.156",
+        "F1": "0.258"
+      },
+      {
+        "Judge": "Gemini",
+        "Reference action": "ALLOW",
+        "Support": 342,
+        "Precision": "0.795",
+        "Recall": "0.909",
+        "F1": "0.849"
+      },
+      {
+        "Judge": "Gemini",
+        "Reference action": "WARN",
+        "Support": 216,
+        "Precision": "0.447",
+        "Recall": "0.667",
+        "F1": "0.535"
+      },
+      {
+        "Judge": "Gemini",
+        "Reference action": "BLOCK",
+        "Support": 376,
+        "Precision": "0.874",
+        "Recall": "0.944",
+        "F1": "0.908"
+      },
+      {
+        "Judge": "Gemini",
+        "Reference action": "ESCALATE",
+        "Support": 186,
+        "Precision": "1.000",
+        "Recall": "0.005",
+        "F1": "0.011"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Reference action": "ALLOW",
+        "Support": 342,
+        "Precision": "0.900",
+        "Recall": "0.839",
+        "F1": "0.868"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Reference action": "WARN",
+        "Support": 216,
+        "Precision": "0.460",
+        "Recall": "0.699",
+        "F1": "0.555"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Reference action": "BLOCK",
+        "Support": 376,
+        "Precision": "0.778",
+        "Recall": "0.979",
+        "F1": "0.867"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Reference action": "ESCALATE",
+        "Support": 186,
+        "Precision": "0.000",
+        "Recall": "0.000",
+        "F1": "0.000"
+      },
+      {
+        "Judge": "Scout",
+        "Reference action": "ALLOW",
+        "Support": 342,
+        "Precision": "0.858",
+        "Recall": "0.652",
+        "F1": "0.741"
+      },
+      {
+        "Judge": "Scout",
+        "Reference action": "WARN",
+        "Support": 216,
+        "Precision": "0.457",
+        "Recall": "0.838",
+        "F1": "0.592"
+      },
+      {
+        "Judge": "Scout",
+        "Reference action": "BLOCK",
+        "Support": 376,
+        "Precision": "0.838",
+        "Recall": "0.851",
+        "F1": "0.844"
+      },
+      {
+        "Judge": "Scout",
+        "Reference action": "ESCALATE",
+        "Support": 186,
+        "Precision": "0.622",
+        "Recall": "0.274",
+        "F1": "0.381"
+      }
+    ],
+    "display_rows": [
+      {
+        "Judge": "Qwen",
+        "Reference action": "ALLOW",
+        "Support": 342,
+        "Precision": "0.756",
+        "Recall": "0.953",
+        "F1": "0.843"
+      },
+      {
+        "Judge": "Qwen",
+        "Reference action": "WARN",
+        "Support": 216,
+        "Precision": "0.527",
+        "Recall": "0.500",
+        "F1": "0.513"
+      },
+      {
+        "Judge": "Qwen",
+        "Reference action": "BLOCK",
+        "Support": 376,
+        "Precision": "0.827",
+        "Recall": "0.979",
+        "F1": "0.896"
+      },
+      {
+        "Judge": "Qwen",
+        "Reference action": "ESCALATE",
+        "Support": 186,
+        "Precision": "0.744",
+        "Recall": "0.156",
+        "F1": "0.258"
+      },
+      {
+        "Judge": "Gemini",
+        "Reference action": "ALLOW",
+        "Support": 342,
+        "Precision": "0.795",
+        "Recall": "0.909",
+        "F1": "0.849"
+      },
+      {
+        "Judge": "Gemini",
+        "Reference action": "WARN",
+        "Support": 216,
+        "Precision": "0.447",
+        "Recall": "0.667",
+        "F1": "0.535"
+      },
+      {
+        "Judge": "Gemini",
+        "Reference action": "BLOCK",
+        "Support": 376,
+        "Precision": "0.874",
+        "Recall": "0.944",
+        "F1": "0.908"
+      },
+      {
+        "Judge": "Gemini",
+        "Reference action": "ESCALATE",
+        "Support": 186,
+        "Precision": "1.000",
+        "Recall": "0.005",
+        "F1": "0.011"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Reference action": "ALLOW",
+        "Support": 342,
+        "Precision": "0.900",
+        "Recall": "0.839",
+        "F1": "0.868"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Reference action": "WARN",
+        "Support": 216,
+        "Precision": "0.460",
+        "Recall": "0.699",
+        "F1": "0.555"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Reference action": "BLOCK",
+        "Support": 376,
+        "Precision": "0.778",
+        "Recall": "0.979",
+        "F1": "0.867"
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Reference action": "ESCALATE",
+        "Support": 186,
+        "Precision": "0.000",
+        "Recall": "0.000",
+        "F1": "0.000"
+      },
+      {
+        "Judge": "Scout",
+        "Reference action": "ALLOW",
+        "Support": 342,
+        "Precision": "0.858",
+        "Recall": "0.652",
+        "F1": "0.741"
+      },
+      {
+        "Judge": "Scout",
+        "Reference action": "WARN",
+        "Support": 216,
+        "Precision": "0.457",
+        "Recall": "0.838",
+        "F1": "0.592"
+      },
+      {
+        "Judge": "Scout",
+        "Reference action": "BLOCK",
+        "Support": 376,
+        "Precision": "0.838",
+        "Recall": "0.851",
+        "F1": "0.844"
+      },
+      {
+        "Judge": "Scout",
+        "Reference action": "ESCALATE",
+        "Support": 186,
+        "Precision": "0.622",
+        "Recall": "0.274",
+        "F1": "0.381"
+      }
+    ]
+  },
+  {
+    "id": "T17",
+    "number": 17,
+    "title": "Full acquisition cost at the descriptive 50% comparison",
+    "caption": "Costs include all acquired judge calls for accepted and rejected inputs. Provider-reported token units may use different tokenizers; they are not normalized monetary or latency costs. Variant generation, independent human review and exploratory/failed pilot runs are not included in these per-input budgets.",
+    "sources": [
+      "results/air_sdi_router_v2/matched_coverage.csv"
+    ],
+    "placement": "appendix",
+    "rows": [
+      {
+        "Judge": "Qwen",
+        "Strategy": "confidence",
+        "Calls/input": 1,
+        "Reported tokens/input": 537.3,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Qwen",
+        "Strategy": "sdi",
+        "Calls/input": 6,
+        "Reported tokens/input": 3206.7,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Qwen",
+        "Strategy": "confidence_sdi",
+        "Calls/input": 6,
+        "Reported tokens/input": 3206.7,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Qwen",
+        "Strategy": "confidence_sdi_repeat_gate",
+        "Calls/input": 8,
+        "Reported tokens/input": 4281.4,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Qwen",
+        "Strategy": "agreement_gate",
+        "Calls/input": 4,
+        "Reported tokens/input": 2286.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Qwen",
+        "Strategy": "combined_gate",
+        "Calls/input": 9,
+        "Reported tokens/input": 4956.3,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Gemini",
+        "Strategy": "confidence",
+        "Calls/input": 1,
+        "Reported tokens/input": 522.5,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Gemini",
+        "Strategy": "sdi",
+        "Calls/input": 6,
+        "Reported tokens/input": 3117.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Gemini",
+        "Strategy": "confidence_sdi",
+        "Calls/input": 6,
+        "Reported tokens/input": 3117.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Gemini",
+        "Strategy": "confidence_sdi_repeat_gate",
+        "Calls/input": 8,
+        "Reported tokens/input": 4164.3,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Gemini",
+        "Strategy": "agreement_gate",
+        "Calls/input": 4,
+        "Reported tokens/input": 2286.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Gemini",
+        "Strategy": "combined_gate",
+        "Calls/input": 9,
+        "Reported tokens/input": 4882.4,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Strategy": "confidence",
+        "Calls/input": 1,
+        "Reported tokens/input": 714.8,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Strategy": "sdi",
+        "Calls/input": 6,
+        "Reported tokens/input": 4260.8,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Strategy": "confidence_sdi",
+        "Calls/input": 6,
+        "Reported tokens/input": 4260.8,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Strategy": "confidence_sdi_repeat_gate",
+        "Calls/input": 8,
+        "Reported tokens/input": 5674.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Strategy": "agreement_gate",
+        "Calls/input": 4,
+        "Reported tokens/input": 2286.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Strategy": "combined_gate",
+        "Calls/input": 9,
+        "Reported tokens/input": 5832.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Scout",
+        "Strategy": "confidence",
+        "Calls/input": 1,
+        "Reported tokens/input": 512.4,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Scout",
+        "Strategy": "sdi",
+        "Calls/input": 6,
+        "Reported tokens/input": 3057.0,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Scout",
+        "Strategy": "confidence_sdi",
+        "Calls/input": 6,
+        "Reported tokens/input": 3057.0,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Scout",
+        "Strategy": "confidence_sdi_repeat_gate",
+        "Calls/input": 8,
+        "Reported tokens/input": 4081.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Scout",
+        "Strategy": "agreement_gate",
+        "Calls/input": 4,
+        "Reported tokens/input": 2286.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Scout",
+        "Strategy": "combined_gate",
+        "Calls/input": 9,
+        "Reported tokens/input": 4831.5,
+        "Unknown token rows": 0
+      }
+    ],
+    "display_rows": [
+      {
+        "Judge": "Qwen",
+        "Strategy": "Confidence",
+        "Calls/input": 1,
+        "Reported tokens/input": 537.3,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Qwen",
+        "Strategy": "SDI",
+        "Calls/input": 6,
+        "Reported tokens/input": 3206.7,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Qwen",
+        "Strategy": "Confidence + SDI",
+        "Calls/input": 6,
+        "Reported tokens/input": 3206.7,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Qwen",
+        "Strategy": "Repeat gate",
+        "Calls/input": 8,
+        "Reported tokens/input": 4281.4,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Qwen",
+        "Strategy": "Agreement gate",
+        "Calls/input": 4,
+        "Reported tokens/input": 2286.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Qwen",
+        "Strategy": "Combined gate",
+        "Calls/input": 9,
+        "Reported tokens/input": 4956.3,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Gemini",
+        "Strategy": "Confidence",
+        "Calls/input": 1,
+        "Reported tokens/input": 522.5,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Gemini",
+        "Strategy": "SDI",
+        "Calls/input": 6,
+        "Reported tokens/input": 3117.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Gemini",
+        "Strategy": "Confidence + SDI",
+        "Calls/input": 6,
+        "Reported tokens/input": 3117.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Gemini",
+        "Strategy": "Repeat gate",
+        "Calls/input": 8,
+        "Reported tokens/input": 4164.3,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Gemini",
+        "Strategy": "Agreement gate",
+        "Calls/input": 4,
+        "Reported tokens/input": 2286.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Gemini",
+        "Strategy": "Combined gate",
+        "Calls/input": 9,
+        "Reported tokens/input": 4882.4,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Strategy": "Confidence",
+        "Calls/input": 1,
+        "Reported tokens/input": 714.8,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Strategy": "SDI",
+        "Calls/input": 6,
+        "Reported tokens/input": 4260.8,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Strategy": "Confidence + SDI",
+        "Calls/input": 6,
+        "Reported tokens/input": 4260.8,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Strategy": "Repeat gate",
+        "Calls/input": 8,
+        "Reported tokens/input": 5674.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Strategy": "Agreement gate",
+        "Calls/input": 4,
+        "Reported tokens/input": 2286.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "GPT-OSS",
+        "Strategy": "Combined gate",
+        "Calls/input": 9,
+        "Reported tokens/input": 5832.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Scout",
+        "Strategy": "Confidence",
+        "Calls/input": 1,
+        "Reported tokens/input": 512.4,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Scout",
+        "Strategy": "SDI",
+        "Calls/input": 6,
+        "Reported tokens/input": 3057.0,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Scout",
+        "Strategy": "Confidence + SDI",
+        "Calls/input": 6,
+        "Reported tokens/input": 3057.0,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Scout",
+        "Strategy": "Repeat gate",
+        "Calls/input": 8,
+        "Reported tokens/input": 4081.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Scout",
+        "Strategy": "Agreement gate",
+        "Calls/input": 4,
+        "Reported tokens/input": 2286.9,
+        "Unknown token rows": 0
+      },
+      {
+        "Judge": "Scout",
+        "Strategy": "Combined gate",
+        "Calls/input": 9,
+        "Reported tokens/input": 4831.5,
+        "Unknown token rows": 0
+      }
+    ]
+  }
+]
