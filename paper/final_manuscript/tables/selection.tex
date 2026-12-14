@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\caption{Exploratory selection at 50\% coverage, with canonical actions unchanged. Cells show percent reference error (errors/80 accepted), from the same 160 candidate clusters per judge.}\label{tab:selection}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Rule & Judge calls & Qwen & Gemini & GPT-OSS & Scout \\
+\midrule
+Confidence & 1 & 6.25 (5/80) & 16.25 (13/80) & 25.00 (20/80) & 21.25 (17/80) \\
+SDI & 6 & 21.25 (17/80) & 23.75 (19/80) & 23.75 (19/80) & 22.50 (18/80) \\
+Confidence + SDI & 6 & 6.25 (5/80) & 11.25 (9/80) & 20.00 (16/80) & 20.00 (16/80) \\
+Repeat gate & 8 & 6.25 (5/80) & 11.25 (9/80) & 18.75 (15/80) & 20.00 (16/80) \\
+Agreement gate & 4 & 5.00 (4/80) & 13.75 (11/80) & 17.50 (14/80) & 15.00 (12/80) \\
+Combined gate & 9 & 11.25 (9/80) & 10.00 (8/80) & 13.75 (11/80) & 16.25 (13/80) \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Budgets include rejected inputs but exclude constructing reformulations and human review. Label-independent retrospective ranking defines these sets; they are not calibrated operating points.\end{minipage}
+\end{table}

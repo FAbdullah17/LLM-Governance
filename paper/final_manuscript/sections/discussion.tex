@@ -1,0 +1,20 @@
+\section{Discussion and limitations}\label{sec:discussion}
+\paragraph{Instability misses stable errors.}
+The two main measurements do not move together. GPT-OSS has the highest observed invariance, 78.75\%, and also the most stable reference disagreements, 31. This is not a contradiction in the score. Six identical actions give zero instability whether they match the reference or not. The result shows why a useful consistency diagnostic need not be a useful error selector.
+
+The shared WARN response in cluster 152 needs the same care. All judges disagree with the ESCALATE reference, but their agreement does not tell us whether they share a policy error or whether the boundary or label needs revision. The saved responses support the observation of shared disagreement. Calling it a shared model failure would require independent adjudication.
+
+\paragraph{What the voting comparison tells us.}
+For GPT-OSS, confidence-selected plurality gives much lower observed error than canonical confidence at 50\% coverage. That result is worth following up, but it combines a change in prediction with a change in eligibility. Score selection then acts on the resulting pool. A comparison on common eligible cases would separate those effects more clearly, followed by selection tests on a fresh holdout.
+
+\paragraph{Acquisition and calibration budgets.}
+The extra responses also have a cost. Confidence uses approximately 512--715 reported tokens per test input, six-probe methods use 3,057--4,261, and the repeat gate uses 4,082--5,675. The shared canonical panel uses 2,287 tokens and the combined gate 4,832--5,833. These provider counts are not a common monetary unit and exclude reformulation construction, pilots, and human review. We have not tested equal-budget alternatives or adaptive acquisition.
+
+Calibration leaves a second budget problem. Even an error-free candidate needs 52 or 65 of the 80 calibration clusters to pass. A tight gate can leave too few accepted cases; a looser gate includes errors. More data might change the numerical result, but a larger curated collection would still need to satisfy the sampling assumptions for a population guarantee. In the present study, the whole test workload goes to review, and we did not measure review quality or capacity.
+
+\paragraph{Validity and scope.}
+The validity of an invariance test depends on its requests preserving the relevant meaning. Here, both requests and references are model-assisted, and author approval does not replace independent annotation. A policy-relevant change in a reformulation could justify an action change. Gemini's use in construction and judging also leaves generator-specific bias unmeasured. We have neither a secondary-generator experiment nor an annotator-agreement estimate. The minimized records reproduce the action-level analysis, but omit the texts needed for independent semantic adjudication.
+
+Related scenarios cross the split, and whole-cluster resampling does not remove that dependence. The serving aliases, provider implementations, output caps, quota pauses, account changes, and elapsed collection time also limit model comparisons. Repeats were collected without matched serving conditions. We therefore cannot attribute every observed flip to reformulation or assume that the same aliases will behave identically in future.
+
+The later rules and fixed-mask intervals reuse inspected data without multiplicity correction, and need confirmation on a fresh holdout. We did not replicate the complete estimators of the closest prior methods. Equal-cost advantages and improvements in human-review outcomes remain open questions.

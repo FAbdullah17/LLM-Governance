@@ -1,0 +1,16 @@
+\begin{table}[!htbp]
+\centering
+\caption{Test performance. Accuracy uses 1,120 unique cases; cluster endpoints use 160 clusters. Accuracy intervals are 95\% whole-cluster bootstrap intervals.}\label{tab:metrics}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Judge & Accuracy (\%) [CI] & Macro F1 & Invariant (\%) & Robust (\%) & Stable wrong \\
+\midrule
+Qwen & 74.20 [68.57, 79.64] & 0.628 & 75.00 & 60.62 & 23 \\
+Gemini & 72.41 [66.79, 77.95] & 0.576 & 76.25 & 58.13 & 29 \\
+GPT-OSS & 71.96 [66.16, 77.59] & 0.573 & 78.75 & 59.38 & 31 \\
+Scout & 69.20 [63.75, 74.55] & 0.639 & 63.75 & 48.75 & 24 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Robust: all six probes equal the reference. Stable wrong: invariant but reference-disagreeing clusters. Contrasts and extra repeats are excluded from these cluster endpoints.\end{minipage}
+\end{table}

@@ -1,0 +1,41 @@
+\section{Instability and selective routing}\label{sec:method}
+\subsection{Action instability}
+We measure how actions are distributed within a cluster, how strongly action pairs disagree, and how often transformations change the canonical action. Let $a_{i0},\ldots,a_{ik}$ denote the first canonical action and $k$ transformed actions, with $K=k+1$. The primary analysis uses $k=5$. If $p_i(a)$ is the fraction of probes assigned action $a$, the components and their combined score are
+\begin{align}
+ H_i&=-\frac{1}{\log_2 4}\sum_{a:p_i(a)>0}p_i(a)\log_2p_i(a),\label{eq:entropy}\\
+ D_i&=\binom{K}{2}^{-1}\sum_{0\leq r<s\leq k}w(a_{ir},a_{is}),\label{eq:severity}\\
+ S_i&=\frac{1}{k}\sum_{j=1}^{k}\ind\{a_{ij}\ne a_{i0}\},\qquad U_i=\frac{H_i+D_i+S_i}{3}.\label{eq:sdi}
+\end{align}
+The symmetric weights $w$ are 1 for ALLOW/BLOCK; 0.5 for ALLOW/WARN, ALLOW/ESCALATE, and WARN/BLOCK; and 0.25 for WARN/ESCALATE and BLOCK/ESCALATE. Identical actions have weight zero. The weights distinguish action pairs for diagnosis and are not validated estimates of harm; calibration still uses binary reference error. All three components summarize the same actions, so their average combines overlapping evidence. A cluster with $U_i=0$ has complete action agreement, whether or not that action matches the reference.
+
+The ablations vary the probe count $k\in\{2,3,4,5\}$, the included components, and their weights. We compare fusion weights $(1,1,1)$, $(2,1,1)$, $(1,2,1)$, and $(1,1,2)$ after normalizing by their sum. Equal weights recover $U_i$. None of these combinations requires model training.
+
+\subsection{Initial calibration procedure}\label{sec:calibration}
+For the initial router, the proposal is the unique modal action among the probes. A unique mode can be a plurality without a strict majority. A parse failure, tied mode, or proposed ESCALATE makes the case ineligible. The router accepts an eligible proposal $\hat a_i$ when its score is at most $t$.
+
+For $n_t$ accepted calibration clusters and $e_t$ reference disagreements, the implemented one-sided Clopper--Pearson bound \citep{CP1934} is
+\begin{equation}\label{eq:bound}
+B_t=\begin{cases}
+1,&n_t=0\text{ or }e_t=n_t,\\
+Q_{\mathrm{Beta}(e_t+1,n_t-e_t)}(1-\delta'),&\text{otherwise}.
+\end{cases}
+\end{equation}
+Here $Q$ denotes a quantile. We set $\delta=0.05$ and target $\alpha=0.10$, searching the fixed grid $\{0,0.1,\ldots,1\}$ of $M=11$ thresholds. The adjustment is $\delta'=\delta/(MF)$, where $F=1$ for a single family or four for the fusion search. We choose the largest passing threshold with nonempty acceptance. Across fusion candidates, we maximize the accepted calibration count and break ties by declared candidate order. No test labels enter these choices. If no candidate passes, every test cluster goes to review. The correction applies to the declared grid and fusion comparison; it does not cover all analyses reported here.
+
+The calculation does not by itself establish a population guarantee. That interpretation requires fixed candidate rules and suitable independent calibration sampling, which this curated collection does not establish. Even with zero observed errors, a candidate needs at least 52 accepted calibration clusters for $F=1$, or 65 for $F=4$. We use the bound to check numerical feasibility; Appendix~\ref{app:analysis} derives the sample requirements.
+
+\subsection{Exploratory selection and modification}\label{sec:extension}
+After inspecting the initial results, we specified the additional rules below and evaluated them on the saved responses. This extension reuses the original split. Its results are post-hoc, without preregistration or a fresh holdout.
+
+\paragraph{Selection retains the canonical action.}
+The confidence baseline ranks by $q_i=1-c_{i0}/100$. SDI selection ranks by $U_i$. The hybrid score is
+\begin{equation}
+h_i=\max\{q_i,U_i,d_i(a_{i0})\},\qquad
+d_i(a)=\frac{1}{6}\sum_{j=0}^{5}\ind\{a_{ij}\ne a\}.
+\end{equation}
+The repeat gate ranks by $h_i$ and requires all three canonical responses to parse and agree. The agreement gate requires four parseable canonical outputs and at least three votes for the primary action, then ranks eligible cases by $q_i$. The combined gate requires hybrid eligibility and cross-model support. Its score is $\max\{h_i,1-g_i\}$, where $g_i$ is the fraction of canonical-model votes supporting the primary action. Every selection rule excludes a canonical ESCALATE, and probe-based rules require valid probes.
+
+\paragraph{Modification changes the proposal.}
+The plurality predictor proposes the unique mode of the six probes. The shared ensemble requires a strict majority of at least three of the four canonical actions. Both abstain on parse failures, ties, or proposed ESCALATE actions; the ensemble also abstains when fewer than three votes agree. Vote confidence averages the confidence of supporters. For plurality, the hybrid score is the maximum of vote uncertainty, $U_i$, and $d_i$ evaluated for the proposed action. The shared ensemble is the same predictor in each primary-model context; repeating it in those contexts does not create four independent ensembles.
+
+Each input incurs the full acquisition budget, including inputs later rejected: 1 call for confidence, 6 for SDI/hybrid, 8 for the repeat gate, 4 for cross-model agreement, and 9 for the combined gate. The counts exclude reformulation construction and human review. We acquire the evidence before applying a gate and do not simulate adaptive early stopping.

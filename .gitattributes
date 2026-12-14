@@ -2,3 +2,7 @@
 paper/final_manuscript/** -text
 # Retain conventional CSV record endings without treating CR as trailing space.
 paper/final_manuscript/**/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve the unmodified upstream template files, including comment spacing.
+paper/final_manuscript/tmlr.sty -whitespace
+paper/final_manuscript/tmlr.bst -whitespace
+paper/final_manuscript/fancyhdr.sty -whitespace

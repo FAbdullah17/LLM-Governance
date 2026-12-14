@@ -1,0 +1,49 @@
+\documentclass[10pt]{article}
+\usepackage[preprint]{tmlr}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,longtable,fancyvrb,xurl,placeins}
+\usepackage[hidelinks]{hyperref}
+% Natural vertical spacing avoids stretching gaps to fill a page.
+% The official TMLR font sizes, margins, and style files are unchanged.
+\raggedbottom
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\floatpagefraction}{0.7}
+\hypersetup{pdftitle={Same Meaning, Same Action? Assessing Semantic Decision Invariance in LLM Governance},pdfauthor={}}
+\newcommand{\air}{AIR-SDI}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\A}{\mathcal{A}}
+\title{Same Meaning, Same Action?\\Assessing Semantic Decision Invariance in LLM Governance}
+% Edit these author details; all normal exports use this declaration.
+\author{\name Fahad Abdullah\email your.email@example.com}
+\hypersetup{pdfauthor={Fahad Abdullah}}
+% Keep the short case illustration with its explanation.
+\makeatletter
+\newcommand{\inlinefigurecaption}[1]{\def\@captype{figure}\caption{#1}}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+We report a study of action consistency and selective routing for LLM governance. The benchmark, AIR-SDI, has 240 reviewed clusters: a canonical request, five intended meaning-preserving transformations, and a meaning-changing contrast in each, giving 1,680 cases. Four served judges produced 8,640 responses under one four-action policy. We compare single-call confidence with an instability score built from entropy, weighted action disagreement, and transformation sensitivity. A later, post-hoc analysis adds agreement gates and voting. The probes show substantial consistency: on 160 test clusters, six-probe invariance ranges from 63.75\% to 78.75\%. But consistency does not settle correctness. Each judge has 23--31 clusters where every probe gives the same action against the reviewed reference, and SDI does not consistently select fewer errors than confidence. Agreement gates and voting lower some observed error rates, at the cost of more calls. None of the tested finite-grid calibration rules permits nonzero acceptance at a 10\% reference-error target. The results separate the diagnosis of action instability from the problem of deciding which actions to accept. Model-assisted references, generator/judge overlap, related scenarios across the split, and reuse of inspected data limit what can be concluded beyond this collection.
+\end{abstract}
+\input{sections/introduction.tex}
+\input{sections/related_work.tex}
+\input{sections/benchmark.tex}
+\input{sections/method.tex}
+\input{sections/design.tex}
+\input{sections/results.tex}
+\input{sections/discussion.tex}
+\input{sections/closing.tex}
+\FloatBarrier
+\label{main:end}
+\clearpage
+\bibliographystyle{tmlr}
+\bibliography{references}
+\clearpage
+\appendix
+\input{sections/appendices.tex}
+\end{document}
