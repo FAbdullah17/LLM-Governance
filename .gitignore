@@ -17,6 +17,15 @@ env/
 
 # Environment variables
 .env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
 
 # IDE
 .vscode/
@@ -29,22 +38,46 @@ env/
 .DS_Store
 Thumbs.db
 
-# Data — raw downloads and model weights (large files)
-refs/
+# Third-party dependencies and model weights
 third_party/
+
+# Local construction and frozen execution evidence; the publication package
+# contains the minimized benchmark index and numerical reproduction inputs.
+data/raw/
+data/drafts/
+data/curation/
+data/reviewed/
 
 # Results — raw model outputs (large, reproducible)
 results/
-paper/
+# Keep manuscript source and publication assets versionable.
+paper/*
+!paper/final_manuscript/
+paper/final_manuscript/manuscript.pdf
+paper/final_manuscript/manuscript.docx
+paper/final_manuscript/exports/
+paper/final_manuscript/analysis/reproduced/
+paper/final_manuscript/checks/*
+!paper/final_manuscript/checks/layout_source_manifest.json
+!paper/final_manuscript/checks/template_and_bibliography_hashes.json
+!paper/final_manuscript/checks/reference_metadata_audit.csv
+!paper/final_manuscript/checks/reference_metadata_audit.json
+!paper/final_manuscript/checks/protected_research.json
+*.aux
+*.bbl
+*.blg
+*.out
+*.log
+*.synctex.gz
+paper/final_manuscript/checks/word_render/
 
 # Jupyter
 .ipynb_checkpoints/
 
-# llama.cpp build artifacts (submodule source is tracked)
-third_party/llama.cpp/build/
-third_party/llama.cpp/*.o
-third_party/llama.cpp/*.so
-
 # Agents
 .agents/
 .codex/
+# Persistent local quota accounting and temporary artifacts
+.state/
+.pytest_cache/
+*.tmp
