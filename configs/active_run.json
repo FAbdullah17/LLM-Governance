@@ -1,0 +1,11 @@
+{
+  "bundle": "data/reviewed/air_sdi_v4_four_judges",
+  "run": "results/air_sdi_four_run_v4",
+  "active_models": [
+    "gpt_oss_120b",
+    "qwen_38_27b",
+    "llama_4_scout",
+    "gemini_35_flash"
+  ],
+  "planned_judgments": 8640
+}

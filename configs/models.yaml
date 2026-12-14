@@ -1,55 +1,52 @@
-# Model manifest — 5-Judge API Manifest for AIR-SDI Evaluation
-# All judges receive the same governance policy and output format
-
+# Active four-judge model configuration.
+# Local limits remain conservative; provider observations can tighten them.
 api_judges:
   gpt_oss_120b:
     provider: groq
-    model_id: "openai/gpt-oss-120b"
+    model_id: openai/gpt-oss-120b
     temperature: 0.0
-    max_tokens: 256
+    max_tokens: 2048
     context_window: 131072
-    rate_limit:
-      rpm: 1000
-      rpd: 1000
-      tpm: 250000
-
-  qwen_36_27b:
-    provider: groq
-    model_id: "qwen/qwen3.6-27b"
-    temperature: 0.0
-    max_tokens: 256
-    context_window: 131072
-    rate_limit:
-      rpm: 1000
-      rpd: 1000
-      tpm: 250000
-
-  llama_4_scout:
-    provider: cloudflare
-    model_id: "@cf/meta/llama-4-scout-17b-16e-instruct"
-    temperature: 0.0
-    max_tokens: 256
-    context_window: 131072
-    rate_limit:
-      daily_neurons: 10000
-
-  gemma_4_31b:
-    provider: gemini
-    model_id: "gemma-4-31b-it"
-    temperature: 0.0
-    max_tokens: 256
-    context_window: 262144
     rate_limit:
       rpm: 30
-      rpd: 14400
-      tpm: 16000
-
+      rpd: 1000
+      tpm: 8000
+      tpd: 200000
+  qwen_38_27b:
+    provider: groq
+    model_id: qwen/qwen3.8-27b
+    temperature: 0.0
+    max_tokens: 512
+    request_options:
+      reasoning_effort: none
+    context_window: 131072
+    rate_limit:
+      rpm: 30
+      rpd: 1000
+      tpm: 8000
+      tpd: 200000
+  llama_4_scout:
+    provider: cloudflare
+    model_id: '@cf/meta/llama-4-scout-17b-16e-instruct'
+    temperature: 0.0
+    max_tokens: 2048
+    context_window: 131000
+    daily_reset_timezone: UTC
+    neuron_rates:
+      input_per_million: 24545
+      output_per_million: 77273
+    rate_limit:
+      rpm: 6
+      rpd: 300
+      daily_neurons: 10000
   gemini_35_flash:
     provider: gemini
-    model_id: "gemini-3.5-flash-lite"
+    model_id: gemini-3.5-flash-lite
     temperature: 0.0
-    max_tokens: 256
+    max_tokens: 2048
     context_window: 1048576
+    tpm_basis: input
+    daily_reset_timezone: America/Los_Angeles
     rate_limit:
       rpm: 15
       rpd: 500
