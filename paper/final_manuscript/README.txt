@@ -19,8 +19,7 @@ Word and LaTeX have different wrapping, fonts, and pagination.
 
 Edit the author declaration in manuscript.tex to update author details. The
 current author is Fahad Abdullah with a placeholder email. The named editing
-copy uses the official TMLR preprint option. Prepare the journal's required
-anonymous submission separately when submitting.
+copy uses the bundled manuscript layout.
 
 Checks:
   python3 tools/compare_formats.py
@@ -34,6 +33,6 @@ Numerical reproduction without API access:
   python3 analysis/reproduce.py
 See REVIEWER_README.txt for data scope and statistical conventions.
 
-The official TMLR style files and their license are retained. Scientific
+The bundled style files and their license are retained. Scientific
 limitations and the AI-assistance disclosure remain in the manuscript. Generated
 files can be rebuilt from this source; direct Word edits do not update TeX.

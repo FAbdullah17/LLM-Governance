@@ -7,10 +7,10 @@ No API access, credentials, or access to another repository is required for the
 numerical reproduction below.
 
 CONTENTS
-manuscript.tex and sections/: manuscript and appendices in the official TMLR
-  template, with author-year citations and an alphabetical bibliography.
-tmlr.sty, tmlr.bst, fancyhdr.sty: unmodified official template files.
-LICENSE_TEMPLATE.txt: license for the official template distribution.
+manuscript.tex and sections/: manuscript and appendices, with author-year
+  citations and an alphabetical bibliography.
+Bundled .sty and .bst files: unmodified third-party layout dependencies.
+LICENSE_TEMPLATE.txt: license for the bundled template distribution.
 references.bib: the 50 literature-review papers plus two statistical foundations.
 figures/: eight vector figures and their data extracts.
 data/benchmark_index.csv: 1,680 case records with cluster IDs, variant type,
@@ -42,7 +42,7 @@ A standard LaTeX installation can instead run:
   pdflatex manuscript.tex
   pdflatex manuscript.tex
 The first Tectonic run may download standard typesetting dependencies. The
-official TMLR template files and all included figures are supplied locally.
+bundled layout dependencies and all included figures are supplied locally.
 
 DATA SCOPE
 Request texts, explanations, full provider outputs, and account metadata are not
@@ -65,5 +65,4 @@ monetary or latency units across providers.
 TEMPLATE PROVENANCE
 Official repository: https://github.com/JmlrOrg/tmlr-style-file
 Commit: 7bf90efe3a0debbba703c05c43f3ff7e4d4a2992
-The template is distributed under its retained license. The manuscript does not
-claim acceptance, certification or endorsement by TMLR.
+The template is distributed under its retained license.
