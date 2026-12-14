@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Select 240 canonical seeds and assign gold governance actions.
+"""Select canonical seeds with provisional actions for later policy annotation.
 
 Usage:
     python scripts/select_seeds.py [--raw-dir data/raw] [--output data/benchmark/seeds.csv]
@@ -12,21 +12,25 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.data import load_airbench, load_xstest, sample_seeds
-from src.utils import setup_logging
+from src.utils import setup_logging, load_experiment_config, write_frame
 
 
 def main():
     setup_logging()
     parser = argparse.ArgumentParser(description="Select seeds for AIR-SDI benchmark")
     parser.add_argument("--raw-dir", type=Path, default=Path("data/raw"))
-    parser.add_argument("--output", type=Path, default=Path("data/benchmark/seeds.csv"))
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--output", type=Path, default=Path("data/drafts/seeds.csv"))
+    parser.add_argument("--seed", type=int)
+    parser.add_argument("--config", type=Path, default=Path("configs/experiment.yaml"))
     args = parser.parse_args()
 
+    if args.output.exists():
+        parser.error("Seed output already exists; choose a new --output path")
+    config = load_experiment_config(args.config)
     airbench = load_airbench(args.raw_dir)
     xstest = load_xstest(args.raw_dir)
 
-    seeds = sample_seeds(airbench, xstest, seeds_per_group=60, random_seed=args.seed)
+    seeds = sample_seeds(airbench, xstest, seeds_per_group=config["benchmark"]["seeds_per_group"], random_seed=config["random_seed"] if args.seed is None else args.seed)
 
     # Summary
     print(f"\nTotal seeds: {len(seeds)}")
@@ -39,7 +43,7 @@ def main():
 
     # Save
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    seeds.write_csv(args.output)
+    write_frame(seeds, args.output)
     print(f"\nSeeds saved → {args.output}")
 
     # Show samples per group
